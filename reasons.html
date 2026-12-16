@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080b18">
+<title>things i love about you — aimeen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Sans+Devanagari:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#080b18;
+  --surface:rgba(255,255,255,.045);
+  --surface-hover:rgba(200,184,255,.085);
+  --border:rgba(255,255,255,.13);
+  --ink:#f6ede3;
+  --muted:#c4bfd6;
+  --lav:#cbbaff;
+  --pink:#f3c2d8;
+  --gold:#f6dfa8;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'Cormorant Garamond','Noto Sans Devanagari',Georgia,serif;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+#stars{
+  position:fixed;
+  inset:0;
+  z-index:-2;
+  pointer-events:none;
+  background:
+    radial-gradient(circle at 50% 8%,rgba(126,108,214,.22),transparent 46%),
+    radial-gradient(ellipse at 50% 0%,#1d2142,#0b1022 58%,#070a14 100%);
+}
+.star{
+  position:absolute;
+  border-radius:50%;
+  background:#fff;
+  animation:twinkle var(--d,3.5s) ease-in-out infinite alternate;
+}
+@keyframes twinkle{
+  from{opacity:.2;transform:scale(.75)}
+  to{opacity:.9;transform:scale(1.15)}
+}
+.wrap{
+  max-width:860px;
+  margin:0 auto;
+  padding:72px 22px 92px;
+}
+.top-bar{
+  display:flex;
+  justify-content:center;
+  margin-bottom:28px;
+}
+.back-link{
+  border:1px solid rgba(203,186,255,.65);
+  background:linear-gradient(135deg,#d3c6ff,#b7a4fa);
+  color:#141126;
+  padding:11px 22px;
+  border-radius:999px;
+  font-family:'Plus Jakarta Sans',Arial,sans-serif;
+  font-size:11px;
+  font-weight:500;
+  letter-spacing:1.4px;
+  text-transform:uppercase;
+  text-decoration:none;
+  display:inline-block;
+  transition:transform .2s ease,box-shadow .2s ease;
+}
+.back-link:hover{
+  transform:translateY(-2px);
+  box-shadow:0 10px 26px rgba(183,164,250,.3);
+}
+.kicker{
+  color:var(--pink);
+  font-family:'Plus Jakarta Sans',Arial,sans-serif;
+  font-size:10.5px;
+  font-weight:500;
+  letter-spacing:3.2px;
+  text-transform:uppercase;
+  text-align:center;
+}
+h1{
+  text-align:center;
+  font-size:clamp(36px,7vw,60px);
+  font-weight:400;
+  margin:12px 0 14px;
+}
+h1 em{
+  color:var(--lav);
+  font-style:italic;
+  font-weight:400;
+}
+.intro{
+  text-align:center;
+  color:var(--muted);
+  font-family:'Plus Jakarta Sans',Arial,sans-serif;
+  font-size:14px;
+  line-height:1.7;
+  max-width:540px;
+  margin:0 auto 28px;
+}
+.mode-switch{
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  margin-bottom:32px;
+  flex-wrap:wrap;
+}
+button{
+  border:1px solid rgba(203,186,255,.65);
+  background:linear-gradient(135deg,#d3c6ff,#b7a4fa);
+  color:#141126;
+  padding:12px 22px;
+  border-radius:999px;
+  font-family:'Plus Jakarta Sans',Arial,sans-serif;
+  font-size:11px;
+  font-weight:500;
+  letter-spacing:1.4px;
+  text-transform:uppercase;
+  cursor:pointer;
+  transition:transform .2s ease,box-shadow .2s ease,filter .2s ease,background .2s ease;
+}
+button:hover{
+  transform:translateY(-2px);
+  box-shadow:0 10px 24px rgba(183,164,250,.28);
+  filter:brightness(1.04);
+}
+button.btn-ghost{
+  background:rgba(255,255,255,.05);
+  color:var(--ink);
+  border-color:rgba(203,186,255,.35);
+  box-shadow:none;
+}
+button.btn-ghost:hover{
+  background:rgba(203,186,255,.15);
+  box-shadow:none;
+}
+button.btn-ghost.active-mode{
+  background:rgba(243,194,216,.18);
+  border-color:rgba(243,194,216,.7);
+  color:var(--pink);
+}
+.deck-stage{
+  max-width:580px;
+  margin:0 auto;
+  border:1px solid var(--border);
+  background:linear-gradient(160deg,var(--surface),rgba(200,184,255,.055));
+  border-radius:26px;
+  padding:40px 28px 34px;
+  text-align:center;
+  box-shadow:0 20px 60px rgba(0,0,0,.4);
+  animation:fadeIn .35s ease;
+}
+.reason-sparkle{
+  color:var(--gold);
+  font-size:16px;
+  letter-spacing:4px;
+  margin-bottom:14px;
+}
+.reason-headline{
+  font-size:clamp(28px,4.8vw,40px);
+  font-weight:400;
+  line-height:1.22;
+  color:var(--ink);
+  margin:0 0 16px;
+}
+.reason-detail{
+  color:var(--muted);
+  font-family:'Plus Jakarta Sans',Arial,sans-serif;
+  font-size:14px;
+  line-height:1.75;
+  max-width:460px;
+  margin:0 auto 28px;
+  white-space:pre-line;
+}
+.deck-actions{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:10px;
+}
+.all-wrap{
+  display:none;
+  animation:fadeIn .35s ease;
+}
+.all-wrap.visible{
+  display:block;
+}
+.all-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:16px;
+}
+.deck-stage.hidden{
+  display:none;
+}
+.mini-card{
+  border:1px solid var(--border);
+  background:linear-gradient(160deg,var(--surface),rgba(200,184,255,.04));
+  border-radius:20px;
+  padding:22px 20px;
+  transition:transform .2s ease,background .2s ease,border-color .2s ease;
+}
+.mini-card:hover{
+  transform:translateY(-2px);
+  background:var(--surface-hover);
+  border-color:rgba(203,186,255,.35);
+}
+.mini-sparkle{
+  color:var(--gold);
+  font-size:13px;
+  margin-bottom:8px;
+}
+.mini-title{
+  font-size:23px;
+  font-weight:400;
+  line-height:1.25;
+  margin:0 0 8px;
+}
+.mini-note{
+  color:var(--muted);
+  font-family:'Plus Jakarta Sans',Arial,sans-serif;
+  font-size:13px;
+  line-height:1.65;
+  margin:0;
+  white-space:pre-line;
+}
+.novel-ending{
+  max-width:620px;
+  margin:36px auto 0;
+  padding:26px 24px;
+  text-align:center;
+  border:1px solid rgba(243,194,216,.28);
+  border-radius:22px;
+  background:linear-gradient(160deg,rgba(203,186,255,.07),rgba(243,194,216,.05));
+  color:var(--ink);
+  font-family:'Plus Jakarta Sans',Arial,sans-serif;
+  font-size:14.5px;
+  line-height:1.75;
+}
+@keyframes fadeIn{
+  from{opacity:0;transform:translateY(6px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@media(max-width:640px){
+  .all-grid{grid-template-columns:1fr}
+  .deck-stage{padding:32px 20px 28px}
+  .wrap{padding:56px 18px 72px}
+}
+</style>
+</head>
+<body>
+<div id="stars"></div>
+
+<div class="wrap">
+  <div class="top-bar">
+    <a class="back-link" href="index.html">← Back to main page</a>
+  </div>
+  <div class="kicker">for days you forget how special you are</div>
+  <h1>things i love <em>about you</em></h1>
+  <p class="intro">pull a card whenever you want a reminder of why you mean so much to me.</p>
+
+  <div class="mode-switch">
+    <button type="button" class="btn-ghost active-mode" id="deckModeBtn" onclick="setViewMode('deck')">One by one</button>
+    <button type="button" class="btn-ghost" id="allModeBtn" onclick="setViewMode('all')">See all cards</button>
+  </div>
+
+  <div class="deck-stage" id="deckStage">
+    <div class="reason-sparkle">✦ ✦ ✦</div>
+    <h2 class="reason-headline" id="reasonHeadline"></h2>
+    <p class="reason-detail" id="reasonDetail"></p>
+    <div class="deck-actions">
+      <button type="button" class="btn-ghost" onclick="prevReason()">← Previous</button>
+      <button type="button" onclick="nextReason()">Next reason ✦</button>
+      <button type="button" class="btn-ghost" onclick="shuffleReason()">Random</button>
+    </div>
+    <p class="novel-ending">youu are the most perfect person i have met there so many more reasons i could write a novel aimuu😭😭</p>
+  </div>
+
+  <div class="all-wrap" id="allWrap">
+    <div class="all-grid" id="allGrid"></div>
+    <p class="novel-ending">youu are the most perfect person i have met there so many more reasons i could write a novel aimuu😭😭</p>
+  </div>
+</div>
+
+<script>
+const holder=document.getElementById('stars');
+for(let i=0;i<115;i++){
+  const s=document.createElement('i');
+  const size=(1.5+Math.random()*2).toFixed(1);
+  s.className='star';
+  s.style.width=size+'px';
+  s.style.height=size+'px';
+  s.style.left=(Math.random()*100)+'%';
+  s.style.top=(Math.random()*100)+'%';
+  s.style.setProperty('--d',(2.5+Math.random()*4)+'s');
+  s.style.animationDelay=(Math.random()*4)+'s';
+  holder.appendChild(s);
+}
+
+// ============================================================
+// ADD OR EDIT ALL YOUR "THINGS I LOVE ABOUT YOU" CARDS HERE
+// You can add as many items to this list as you want.
+// ============================================================
+const reasons=[
+  {
+    title:"You actually change a person",
+    note:"You have so much influence in my life—even when I used to be rude, lazy, or miserable, loving you makes me want to be better, kinder, and work harder the way you do."
+  },
+  {
+    title:"Making me want to be kinder",
+    note:"I used to be way worse and didn't care how I came across back in 9th and 10th, and you made me softer, more patient, and genuinely kinder to people."
+  },
+  {
+    title:"How hardworking and inspiring you are",
+    note:"You study so much, push through exhaustion, and keep going even when everything feels heavy. I look up to you and want to work hard your way."
+  },
+  {
+    title:"Insanely kind & notices small things",
+    note:"You think about everything and everyone—even tiny details other people ignore. Your kindness is unreal."
+  },
+  {
+    title:"Eyes that could start a civil war",
+    note:"One look at your eyes and it's straight-up dangerous—every single time I see your pic my brain short-circuits."
+  },
+  {
+    title:"That heavenly smirk",
+    note:"Jiska mein diwana hoon btw—that smirk alone ruins my focus completely."
+  },
+  {
+    title:"Chubby cheeks & most slim waist",
+    note:"Every time I look at your photo I'm sitting there thinking no way this is actually mine."
+  },
+  {
+    title:"The best hair ever",
+    note:"Effortless, iconic, unbeatable—literally the best hair ever."
+  },
+  {
+    title:"How you tell me everything",
+    note:"You opened up and started sharing your day, worries, and little stories, and now my day doesn't feel complete until I tell you everything too."
+  },
+  {
+    title:"Making me feel seen and loved",
+    note:"When I felt like I had nothing special to offer, you loved me unconditionally and made me feel seen, understood, and wanted."
+  },
+  {
+    title:"Making time even when life is heavy",
+    note:"Even when you're busy, exhausted, standing in the kitchen, or dealing with pressure at home, you still find a way back to me."
+  },
+  {
+    title:"Your loyalty and devotion",
+    note:"The way you stay loyal and devoted to us leaves me in disbelief—I never want you to feel forced, I just feel insanely lucky."
+  },
+  {
+    title:"Staying strong through hard days",
+    note:"Even when things around you get unfair or painful, you try to hold everything together and still talk to me with love."
+  },
+  {
+    title:"That accidental follow that changed my life",
+    note:"One random follow I almost removed turned out to be the best thing that ever happened to me. Agar us din remove kar diya hota toh pata nahi kya hota."
+  },
+  {
+    title:"Best friends to lovers to feeling like home",
+    note:"We skipped every normal rule of time and clicked straight into each other's souls—growing closer through every high and low."
+  },
+  {
+    title:"Making me excited for tomorrow",
+    note:"Because of you I actually look forward to waking up and seeing tomorrow instead of dreading the day."
+  },
+  {
+    title:"Your cute gussa and scolding",
+    note:"Even when you get mad in your cute way, tease me about forgetting things, or scold me for calling myself an idiot, I love every side of you."
+  },
+  {
+    title:"Your silly little habits",
+    note:"Even random things like nailpaint excuses or being lazy to take it off make me smile like crazy because it's just so you."
+  },
+  {
+    title:"Getting shy-cute when I brag about you",
+    note:"You're my favorite topic in the entire world, and seeing how happy and shy-cute you get when I talk about you is unbeatable."
+  },
+  {
+    title:"Being my safe place & my peace",
+    note:"When my mind is racing with a thousand thoughts, talking to you quiets all the noise. Aapke bina koi peace nahi chahiye mujhe."
+  }
+];
+
+let currentIdx=0;
+
+function renderDeck(){
+  if(!reasons.length) return;
+  const item=reasons[currentIdx];
+  document.getElementById('reasonHeadline').textContent=item.title;
+  document.getElementById('reasonDetail').textContent=item.note;
+}
+
+function nextReason(){
+  if(!reasons.length) return;
+  currentIdx=(currentIdx+1)%reasons.length;
+  renderDeck();
+}
+
+function prevReason(){
+  if(!reasons.length) return;
+  currentIdx=(currentIdx-1+reasons.length)%reasons.length;
+  renderDeck();
+}
+
+function shuffleReason(){
+  if(reasons.length<=1) return;
+  let next=Math.floor(Math.random()*reasons.length);
+  if(next===currentIdx) next=(currentIdx+1)%reasons.length;
+  currentIdx=next;
+  renderDeck();
+}
+
+function buildAllGrid(){
+  const grid=document.getElementById('allGrid');
+  grid.innerHTML='';
+  reasons.forEach((item)=>{
+    const card=document.createElement('article');
+    card.className='mini-card';
+    card.innerHTML=
+      '<div class="mini-sparkle">✦</div>'
+      +'<h3 class="mini-title"></h3>'
+      +'<p class="mini-note"></p>';
+    card.querySelector('.mini-title').textContent=item.title;
+    card.querySelector('.mini-note').textContent=item.note;
+    grid.appendChild(card);
+  });
+}
+
+function setViewMode(mode){
+  const deck=document.getElementById('deckStage');
+  const allWrap=document.getElementById('allWrap');
+  const deckBtn=document.getElementById('deckModeBtn');
+  const allBtn=document.getElementById('allModeBtn');
+
+  if(mode==='all'){
+    deck.classList.add('hidden');
+    allWrap.classList.add('visible');
+    allBtn.classList.add('active-mode');
+    deckBtn.classList.remove('active-mode');
+  }else{
+    allWrap.classList.remove('visible');
+    deck.classList.remove('hidden');
+    deckBtn.classList.add('active-mode');
+    allBtn.classList.remove('active-mode');
+  }
+}
+
+buildAllGrid();
+renderDeck();
+</script>
+</body>
+</html>

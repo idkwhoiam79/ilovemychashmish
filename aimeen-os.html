@@ -1,0 +1,1299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080b18">
+<title>AimeenOS — Brain OS v26.0</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Sans+Devanagari:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#080b18;
+  --surface:rgba(255,255,255,.045);
+  --surface-strong:rgba(16,20,42,.92);
+  --border:rgba(255,255,255,.13);
+  --ink:#f6ede3;
+  --muted:#c4bfd6;
+  --lav:#cbbaff;
+  --pink:#f3c2d8;
+  --gold:#f6dfa8;
+  --mint:#34d399;
+  --alert:#ff6b8b;
+}
+*{box-sizing:border-box}
+html,body{
+  min-height:100%;
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'Cormorant Garamond','Noto Sans Devanagari',Georgia,serif;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+#stars{
+  position:fixed;
+  inset:0;
+  z-index:-2;
+  pointer-events:none;
+  background:
+    radial-gradient(circle at 50% 8%,rgba(126,108,214,.24),transparent 46%),
+    radial-gradient(ellipse at 50% 0%,#1d2142,#0b1022 58%,#070a14 100%);
+}
+.star{
+  position:absolute;
+  border-radius:50%;
+  background:#fff;
+  animation:twinkle var(--d,3.5s) ease-in-out infinite alternate;
+}
+@keyframes twinkle{
+  from{opacity:.2;transform:scale(.75)}
+  to{opacity:.9;transform:scale(1.15)}
+}
+body.shake-screen{
+  animation:screenShake .42s cubic-bezier(.36,.07,.19,.97);
+}
+@keyframes screenShake{
+  0%,100%{transform:translate3d(0,0,0)}
+  15%{transform:translate3d(-7px,4px,0)}
+  30%{transform:translate3d(7px,-5px,0)}
+  45%{transform:translate3d(-6px,-3px,0)}
+  60%{transform:translate3d(6px,4px,0)}
+  75%{transform:translate3d(-3px,2px,0)}
+}
+.os-shell{
+  position:relative;
+  z-index:1;
+  max-width:1120px;
+  margin:0 auto;
+  padding:22px 20px 56px;
+}
+.status-bar{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:12px 18px;
+  border-radius:999px;
+  background:rgba(13,17,36,.86);
+  border:1px solid var(--border);
+  backdrop-filter:blur(10px);
+  font-family:'Plus Jakarta Sans',Arial,sans-serif;
+  font-size:11px;
+  letter-spacing:1px;
+  color:var(--muted);
+}
+.status-left,.status-right{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.back-link{
+  color:var(--muted);
+  text-decoration:none;
+  font-family:'Plus Jakarta Sans',Arial,sans-serif;
+  font-size:11px;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  padding:6px 12px;
+  border-radius:999px;
+  border:1px solid rgba(203,186,255,.32);
+  background:rgba(255,255,255,.04);
+  transition:color .2s ease,border-color .2s ease,background .2s ease;
+}
+.back-link:hover{
+  color:var(--gold);
+  border-color:rgba(246,223,168,.65);
+  background:rgba(203,186,255,.12);
+}
+.os-brand{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  color:var(--ink);
+  font-weight:600;
+}
+.pulse-dot{
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:var(--pink);
+  box-shadow:0 0 10px var(--pink);
+  animation:pulseDot 1.8s infinite;
+}
+@keyframes pulseDot{
+  0%,100%{opacity:1;transform:scale(1)}
+  50%{opacity:.45;transform:scale(.82)}
+}
+.status-chip{
+  display:inline-flex;
+  align-items:center;
+  padding:5px 10px;
+  border-radius:999px;
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.09);
+}
+.status-chip.low-batt{
+  color:var(--pink);
+  border-color:rgba(243,194,216,.45);
+  background:rgba(243,194,216,.1);
+}
+.icon-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:6px 13px;
+  border-radius:999px;
+  border:1px solid rgba(203,186,255,.35);
+  background:rgba(255,255,255,.05);
+  color:var(--ink);
+  font-family:'Plus Jakarta Sans',Arial,sans-serif;
+  font-size:11px;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  cursor:pointer;
+  transition:all .2s ease;
+}
+.icon-btn:hover{
+  border-color:var(--gold);
+  background:rgba(203,186,255,.14);
+}
+.os-header{
+  margin:28px 0 24px;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:16px;
+}
+.os-header h1{
+  font-size:clamp(38px,6.5vw,60px);
+  font-weight:400;
+  line-height:1.05;
+  margin:0;
+}
+.os-header h1 em{
+  color:var(--lav);
+  font-style:italic;
+}
+.os-subtitle{
+  margin:8px 0 0;
+  color:var(--muted);
+  font-family:'Plus Jakarta Sans',Arial,sans-serif;
+  font-size:14px;
+  line-height:1.65;
+  max-width:540px;
+}
+.mood-banner{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  padding:11px 18px;
+  border-radius:999px;
+  border:1px solid rgba(246,223,168,.45);
+  background:rgba(255,255,255,.05);
+  font-family:'Plus Jakarta Sans',Arial,sans-serif;
+  font-size:12px;
+  color:var(--ink);
+}
+.mood-banner strong{
+  color:var(--gold);
+  font-weight:600;
+}
+.desktop-grid{
+  display:grid;
+  grid-template-columns:300px minmax(0,1fr);
+  gap:22px;
+  align-items:start;
+}
+@media(max-width:900px){
+  .desktop-grid{grid-template-columns:1fr}
+}
+.launcher-panel,.window-frame{
+  border:1px solid var(--border);
+  background:linear-gradient(160deg,var(--surface),rgba(200,184,255,.05));
+  border-radius:24px;
+  padding:20px;
+  box-shadow:0 20px 60px rgba(0,0,0,.35);
+}
+.panel-label{
+  display:flex;
+  justify-content:space-between;
+  font-family:'Plus Jakarta Sans',Arial,sans-serif;
+  font-size:10.5px;
+  letter-spacing:2.2px;
+  text-transform:uppercase;
+  color:var(--pink);
+  margin-bottom:14px;
+}
+.app-grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:10px;
+}
+@media(max-width:900px){
+  .app-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:540px){
+  .app-grid{grid-template-columns:1fr}
+}
+.app-tile{
+  width:100%;
+  text-align:left;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:13px 14px;
+  border-radius:16px;
+  border:1px solid rgba(203,186,255,.22);
+  background:rgba(255,255,255,.03);
+  color:var(--ink);
+  cursor:pointer;
+  transition:all .2s ease;
+}
+.app-tile:hover{
+  border-color:rgba(203,186,255,.65);
+  background:rgba(203,186,255,.1);
+  transform:translateY(-2px);
+}
+.app-tile.active{
+  border-color:rgba(246,223,168,.8);
+  background:rgba(203,186,255,.18);
+}
+.app-icon-box{
+  width:42px;
+  height:42px;
+  border-radius:12px;
+  display:grid;
+  place-items:center;
+  font-size:19px;
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.12);
+  flex-shrink:0;
+}
+.app-name{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:6px;
+  font-family:'Plus Jakarta Sans',Arial,sans-serif;
+  font-size:12.5px;
+  font-weight:600;
+}
+.app-tag{
+  font-size:10px;
+  padding:2px 7px;
+  border-radius:999px;
+  background:rgba(246,223,168,.14);
+  color:var(--gold);
+}
+.app-desc{
+  font-family:'Plus Jakarta Sans',Arial,sans-serif;
+  font-size:11.5px;
+  color:var(--muted);
+  margin-top:3px;
+}
+.sys-note{
+  margin-top:14px;
+  padding:12px 14px;
+  border-radius:14px;
+  border:1px dashed rgba(203,186,255,.3);
+  background:rgba(8,11,24,.45);
+  font-family:'Plus Jakarta Sans',Arial,sans-serif;
+  font-size:12px;
+  line-height:1.6;
+  color:var(--muted);
+}
+.window-frame{
+  padding:0;
+  overflow:hidden;
+  min-height:460px;
+  display:flex;
+  flex-direction:column;
+}
+.window-titlebar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:14px 22px;
+  border-bottom:1px solid var(--border);
+  background:rgba(255,255,255,.03);
+}
+.window-controls{
+  display:flex;
+  gap:7px;
+}
+.win-dot{
+  width:11px;
+  height:11px;
+  border-radius:50%;
+}
+.win-dot.red{background:var(--alert)}
+.win-dot.yellow{background:var(--gold)}
+.win-dot.green{background:var(--mint)}
+.window-title{
+  font-family:'Plus Jakarta Sans',Arial,sans-serif;
+  font-size:12px;
+  font-weight:600;
+  letter-spacing:.8px;
+}
+.window-pid{
+  font-family:'Plus Jakarta Sans',Arial,sans-serif;
+  font-size:11px;
+  color:var(--muted);
+}
+.window-body{
+  padding:26px 24px;
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:20px;
+}
+.app-view{display:none;animation:fadeIn .28s ease}
+.app-view.active{display:block}
+@keyframes fadeIn{
+  from{opacity:0;transform:translateY(6px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.btn{
+  border:1px solid rgba(203,186,255,.65);
+  background:linear-gradient(135deg,#d3c6ff,#b7a4fa);
+  color:#141126;
+  padding:12px 22px;
+  border-radius:999px;
+  font-family:'Plus Jakarta Sans',Arial,sans-serif;
+  font-size:11.5px;
+  font-weight:500;
+  letter-spacing:1.4px;
+  text-transform:uppercase;
+  cursor:pointer;
+  transition:transform .2s ease,box-shadow .2s ease,filter .2s ease;
+}
+.btn:hover:not(:disabled){
+  transform:translateY(-2px);
+  box-shadow:0 10px 24px rgba(183,164,250,.3);
+  filter:brightness(1.04);
+}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn-secondary{
+  background:rgba(255,255,255,.06);
+  color:var(--ink);
+  border-color:rgba(203,186,255,.35);
+}
+.btn-secondary:hover:not(:disabled){background:rgba(203,186,255,.16)}
+.btn-danger{
+  background:rgba(255,107,139,.14);
+  color:var(--pink);
+  border-color:rgba(255,107,139,.5);
+}
+.action-row{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:18px;
+}
+.battery-card,.drama-stage,.bday-card{
+  padding:22px;
+  border-radius:20px;
+  border:1px solid rgba(203,186,255,.24);
+  background:rgba(8,11,24,.48);
+}
+.battery-top{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:12px;
+}
+.battery-pct{
+  font-family:'Plus Jakarta Sans',Arial,sans-serif;
+  font-size:clamp(28px,4.5vw,40px);
+  font-weight:600;
+  color:var(--pink);
+}
+.battery-pct.charging{color:var(--lav)}
+.battery-pct.charged{color:var(--mint)}
+.hibernation-badge{
+  font-family:'Plus Jakarta Sans',Arial,sans-serif;
+  font-size:11px;
+  padding:5px 12px;
+  border-radius:999px;
+  border:1px solid rgba(246,223,168,.45);
+  color:var(--gold);
+  background:rgba(246,223,168,.08);
+}
+.meter-track{
+  width:100%;
+  height:14px;
+  border-radius:999px;
+  background:rgba(255,255,255,.08);
+  overflow:hidden;
+}
+.meter-fill{
+  height:100%;
+  width:4%;
+  border-radius:999px;
+  background:linear-gradient(90deg,var(--pink),var(--lav),var(--gold));
+  transition:width .16s ease;
+}
+.tease-line{
+  margin-top:12px;
+  font-style:italic;
+  font-size:18px;
+  color:var(--pink);
+}
+.excuse-box{
+  margin-top:14px;
+  padding:16px 18px;
+  border-radius:16px;
+  border:1px solid rgba(255,107,139,.4);
+  background:rgba(255,107,139,.08);
+  min-height:74px;
+}
+.excuse-reason{
+  font-family:'Plus Jakarta Sans',Arial,sans-serif;
+  font-size:13.5px;
+  font-weight:600;
+  color:var(--ink);
+}
+.excuse-signoff{
+  margin-top:8px;
+  font-family:'Plus Jakarta Sans',Arial,sans-serif;
+  font-size:13px;
+  color:var(--pink);
+}
+.drama-level-row{
+  display:flex;
+  justify-content:space-between;
+  font-family:'Plus Jakarta Sans',Arial,sans-serif;
+  font-size:11px;
+  letter-spacing:1.2px;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+.drama-quote{
+  font-size:clamp(26px,4.2vw,38px);
+  line-height:1.2;
+  margin:14px 0 10px;
+  color:var(--gold);
+}
+.drama-sub{
+  font-family:'Plus Jakarta Sans',Arial,sans-serif;
+  font-size:13.5px;
+  color:var(--muted);
+  line-height:1.65;
+}
+.drama-history{
+  margin-top:16px;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  max-height:140px;
+  overflow-y:auto;
+}
+.drama-log-item{
+  font-family:'Plus Jakarta Sans',Arial,sans-serif;
+  font-size:12px;
+  padding:8px 12px;
+  border-radius:12px;
+  background:rgba(255,255,255,.04);
+  border-left:3px solid var(--lav);
+  color:var(--muted);
+}
+.diagnostic-pills{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+  gap:10px;
+  margin-bottom:14px;
+}
+.diag-pill{
+  padding:12px 14px;
+  border-radius:14px;
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(203,186,255,.22);
+}
+.diag-pill span{
+  display:block;
+  font-family:'Plus Jakarta Sans',Arial,sans-serif;
+  font-size:10px;
+  letter-spacing:1.4px;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+.diag-pill strong{
+  display:block;
+  margin-top:4px;
+  font-family:'Plus Jakarta Sans',Arial,sans-serif;
+  font-size:13px;
+  color:var(--gold);
+}
+.log-terminal{
+  background:rgba(6,8,18,.82);
+  border:1px solid rgba(203,186,255,.28);
+  border-radius:16px;
+  padding:16px;
+  font-family:'Plus Jakarta Sans',Arial,sans-serif;
+  font-size:12.5px;
+  line-height:1.65;
+  color:var(--ink);
+  max-height:240px;
+  overflow-y:auto;
+}
+.log-line{margin-bottom:6px}
+.log-line .ts{color:var(--muted);margin-right:8px}
+.log-line .ok{color:var(--mint)}
+.log-line .warn{color:var(--gold)}
+.log-line .cute{color:var(--pink)}
+.bday-kicker{
+  font-family:'Plus Jakarta Sans',Arial,sans-serif;
+  font-size:11px;
+  letter-spacing:2.2px;
+  text-transform:uppercase;
+  color:var(--gold);
+}
+.bday-headline{
+  font-size:clamp(30px,5vw,44px);
+  font-weight:400;
+  line-height:1.12;
+  margin:10px 0 12px;
+}
+.bday-copy{
+  font-family:'Plus Jakarta Sans',Arial,sans-serif;
+  font-size:14px;
+  line-height:1.75;
+  color:var(--muted);
+}
+.window-footer{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  gap:10px;
+  padding-top:14px;
+  border-top:1px solid var(--border);
+  font-family:'Plus Jakarta Sans',Arial,sans-serif;
+  font-size:11px;
+  letter-spacing:1px;
+  color:var(--muted);
+}
+.confetti-layer{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:40;
+  overflow:hidden;
+}
+.confetti-piece{
+  position:absolute;
+  top:-16px;
+  width:10px;
+  height:14px;
+  border-radius:2px;
+  animation:confettiFall linear forwards;
+}
+@keyframes confettiFall{
+  0%{transform:translate3d(0,-10px,0) rotate(0deg);opacity:1}
+  100%{transform:translate3d(var(--drift,40px),105vh,0) rotate(680deg);opacity:0}
+}
+</style>
+</head>
+<body>
+<div id="stars"></div>
+<div class="confetti-layer" id="confettiLayer"></div>
+
+<div class="os-shell">
+  <header class="status-bar" aria-label="AimeenOS Status Bar">
+    <div class="status-left">
+      <a href="./index.html" class="back-link">← Main page</a>
+      <div class="os-brand">
+        <span class="pulse-dot"></span>
+        <span>AimeenOS v26.0</span>
+      </div>
+      <span class="status-chip" id="clockChip">--:--:--</span>
+      <span class="status-chip" id="uptimeChip">UPTIME: 00m 00s</span>
+    </div>
+
+    <div class="status-right">
+      <span class="status-chip low-batt" id="topBattChip">BATT: 4%</span>
+      <button type="button" class="icon-btn" id="soundToggleBtn" aria-pressed="false">
+        <span id="soundIcon">🔊</span>
+        <span id="soundLabel">SFX: ON</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="os-header">
+    <div>
+      <h1>Aimeen<em>OS</em></h1>
+      <p class="os-subtitle">
+        a system processes running inside myy aimuu's lil head. Click any app to inspect.
+      </p>
+    </div>
+
+    <div class="mood-banner" id="moodBanner" role="status" aria-live="polite">
+      <span>🧠</span>
+      <span>current mood: <strong>cute and angry</strong></span>
+    </div>
+  </div>
+
+  <main class="desktop-grid">
+    <aside class="launcher-panel" aria-label="Installed System Apps">
+      <div class="panel-label">
+        <span>SYSTEM APPS</span>
+        <span>4 RUNNING</span>
+      </div>
+
+      <div class="app-grid">
+        <button type="button" class="app-tile active" data-app="sleep" id="tile-sleep">
+          <div class="app-icon-box">🪫</div>
+          <div style="min-width:0;flex:1">
+            <div class="app-name">
+              <span>Sleep.exe</span>
+              <span class="app-tag" id="tileBattTag">4%</span>
+            </div>
+            <div class="app-desc">try your best medicine &amp; </div>
+          </div>
+        </button>
+
+        <button type="button" class="app-tile" data-app="drama" id="tile-drama">
+          <div class="app-icon-box">🎭</div>
+          <div style="min-width:0;flex:1">
+            <div class="app-name">
+              <span>Drama.app</span>
+              <span class="app-tag" id="tileDramaTag">LIVE</span>
+            </div>
+            <div class="app-desc"> gussa, rona dhona, natak &amp; "k." replies</div>
+          </div>
+        </button>
+
+        <button type="button" class="app-tile" data-app="brain" id="tile-brain">
+          <div class="app-icon-box">🧬</div>
+          <div style="min-width:0;flex:1">
+            <div class="app-name">
+              <span>BrainCells.log</span>
+              <span class="app-tag">2 CELLS</span>
+            </div>
+            <div class="app-desc">omgg what are aimu's(only 2 btw) brain cells saying?&amp; snack telemetry</div>
+          </div>
+        </button>
+
+        <button type="button" class="app-tile" data-app="birthday" id="tile-birthday">
+          <div class="app-icon-box">🎂</div>
+          <div style="min-width:0;flex:1">
+            <div class="app-name">
+              <span>BirthdayCore.sys</span>
+              <span class="app-tag">VIP</span>
+            </div>
+            <div class="app-desc">aimuu ka birthday override &amp; </div>
+          </div>
+        </button>
+      </div>
+
+      <div class="sys-note" id="leftTeaseBox">
+        hehheehe cutuu look who's snooping around her own chhotu sa  peanut sized brain... aww meraa baccha.
+      </div>
+    </aside>
+
+    <section class="window-frame" aria-label="Active Application Window">
+      <div class="window-titlebar">
+        <div class="window-controls" aria-hidden="true">
+          <span class="win-dot red"></span>
+          <span class="win-dot yellow"></span>
+          <span class="win-dot green"></span>
+        </div>
+        <div class="window-title" id="windowTitle">Sleep.exe — Hibernation Manager</div>
+        <div class="window-pid" id="windowPid">PID 4049</div>
+      </div>
+
+      <div class="window-body">
+        <div>
+          <div class="app-view active" id="view-sleep">
+            <div class="battery-card">
+              <div class="battery-top">
+                <div>
+                  <div class="battery-pct" id="sleepPctText">4%</div>
+                  <div style="font-family:'Plus Jakarta Sans',Arial,sans-serif;font-size:13px;color:var(--muted);margin-top:4px;" id="sleepStatusSub">
+                    Waiting for someone to actually sleep properly...
+                  </div>
+                </div>
+                <div class="hibernation-badge" id="hibernationBadge">
+                  Hibernation Mode: Active
+                </div>
+              </div>
+
+              <div class="meter-track" aria-label="Sleep Battery Meter">
+                <div class="meter-fill" id="sleepMeterFill" style="width:4%;"></div>
+              </div>
+
+              <div class="tease-line" id="sleepTeaseLine">
+                hehheehe trying to charge her up before she passes out mid-sentence with "babyy ninni"...
+              </div>
+            </div>
+
+            <div class="excuse-box" id="excuseBox" aria-live="polite">
+              <div class="excuse-reason" id="excuseReasonText">
+                No crash yet — hit "Charge Battery" cmon cmon be a goodgurl
+              </div>
+              <div class="excuse-signoff" id="excuseSignoffText"></div>
+            </div>
+
+            <div class="action-row">
+              <button type="button" class="btn" id="chargeBtn">⚡ Charge Battery</button>
+              <button type="button" class="btn btn-secondary" id="forceFullBtn">✨ Push Past 100%</button>
+              <button type="button" class="btn btn-secondary" id="resetSleepBtn">↺ Reset Sleep.exe</button>
+            </div>
+          </div>
+
+          <div class="app-view" id="view-drama">
+            <div class="drama-stage">
+              <div class="drama-level-row">
+                <span id="dramaCounterText">PLOT TWISTS TRIGGERED: 0</span>
+                <span id="dramaStatusBadge" style="color:var(--pink);">STATUS: UNSTABLE</span>
+              </div>
+              <div class="drama-quote" id="dramaQuoteText">
+                "mujhe kuch nhi hua , jao aap"
+              </div>
+              <div class="drama-sub" id="dramaSubText">
+                Narrator note: She is very much mad, and she wants you to guess why without asking a single wrong question.
+              </div>
+            </div>
+
+            <div class="action-row">
+              <button type="button" class="btn" id="plotTwistBtn">🎲 Generate Random Plot Twist</button>
+              <button type="button" class="btn btn-danger" id="cancelDramaBtn">✖ Cancel Drama</button>
+            </div>
+
+            <div class="drama-history" id="dramaHistory" aria-label="Recent Drama Log">
+              <div class="drama-log-item">
+                [SYSTEM] Drama.app booted automatically because Aimeen breathed.
+              </div>
+            </div>
+          </div>
+
+          <div class="app-view" id="view-brain">
+            <div class="diagnostic-pills">
+              <div class="diag-pill">
+                <span>ACTIVE NEURONS</span>
+                <strong>2 active braincells</strong>
+              </div>
+              <div class="diag-pill">
+                <span>CURRENT MOOD</span>
+                <strong>cute and angry</strong>
+              </div>
+              <div class="diag-pill">
+                <span>SNACK RESERVES</span>
+                <strong id="snackStatusVal">Critically Low</strong>
+              </div>
+            </div>
+
+            <div class="log-terminal" id="brainLogTerminal" aria-live="polite">
+              <div class="log-line"><span class="ts">[00:01]</span><span class="ok">BOOT</span> BrainCells.log initialized with 2 active braincells.</div>
+              <div class="log-line"><span class="ts">[00:02]</span><span class="cute">MOOD</span> current mood: cute and angry.</div>
+              <div class="log-line"><span class="ts">[00:03]</span><span class="warn">WARN</span> Cell #1 is sleeping; Cell #2 is overthinking.</div>
+            </div>
+
+            <div class="action-row">
+              <button type="button" class="btn" id="runBrainCheckBtn">🔬 Run Brain Check</button>
+              <button type="button" class="btn btn-secondary" id="clearBrainLogBtn">🧹 Clear Log</button>
+            </div>
+          </div>
+
+          <div class="app-view" id="view-birthday">
+            <div class="bday-card">
+              <div class="bday-kicker">🎂 KERNEL OVERRIDE • BIRTHDAY PROTOCOL</div>
+              <h2 class="bday-headline" id="bdayHeadline">Happy Birthdayyyyyyy Aimuuuuuu</h2>
+              <p class="bday-copy" id="bdayCopy">
+                Even when your battery crashes at 96%, your mood changes out of nowhere, and your two braincells argue over snacks — aww meri raj kumari, you're still my everything in the whole world. cutuu
+              </p>
+
+              <div class="action-row">
+                <button type="button" class="btn" id="celebrateBtn">🎉 celebrate yayyyyy</button>
+                <button type="button" class="btn btn-secondary" id="complimentTeaseBtn">💌 Read</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="window-footer">
+          <span id="footerHint">TIP: Try charging Sleep.exe near 100% and watch what happens.</span>
+          <span>AIMEEN-KERNEL // MOTI-EDITION</span>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+const starHolder=document.getElementById('stars');
+for(let i=0;i<115;i++){
+  const s=document.createElement('i');
+  const size=(1.5+Math.random()*2).toFixed(1);
+  s.className='star';
+  s.style.width=size+'px';
+  s.style.height=size+'px';
+  s.style.left=(Math.random()*100)+'%';
+  s.style.top=(Math.random()*100)+'%';
+  s.style.setProperty('--d',(2.5+Math.random()*4)+'s');
+  s.style.animationDelay=(Math.random()*4)+'s';
+  starHolder.appendChild(s);
+}
+
+(function () {
+  "use strict";
+
+  let audioCtx = null;
+  let soundEnabled = true;
+
+  function ensureAudioContext() {
+    if (!soundEnabled) return null;
+    if (!audioCtx) {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (Ctx) audioCtx = new Ctx();
+    }
+    if (audioCtx && audioCtx.state === "suspended") {
+      audioCtx.resume().catch(() => {});
+    }
+    return audioCtx;
+  }
+
+  function playTone(freq, duration, type = "sine", gainVal = 0.08, delay = 0) {
+    const ctx = ensureAudioContext();
+    if (!ctx) return;
+    const now = ctx.currentTime + delay;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, now);
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.exponentialRampToValueAtTime(gainVal, now + 0.015);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + duration + 0.02);
+  }
+
+  function sfxClick() { playTone(540, 0.07, "triangle", 0.06); }
+  function sfxChargeTick(pct) { playTone(320 + pct * 4.5, 0.06, "sine", 0.05); }
+  function sfxCrash() {
+    playTone(340, 0.14, "sawtooth", 0.09, 0);
+    playTone(230, 0.18, "sawtooth", 0.09, 0.11);
+    playTone(135, 0.32, "square", 0.08, 0.24);
+  }
+  function sfxDrama() {
+    playTone(620, 0.09, "triangle", 0.07, 0);
+    playTone(460, 0.14, "sawtooth", 0.06, 0.08);
+  }
+  function sfxCelebrate() {
+    [523.25, 659.25, 783.99, 1046.5].forEach((n, idx) => playTone(n, 0.18, "triangle", 0.08, idx * 0.08));
+  }
+
+  function triggerShake() {
+    document.body.classList.remove("shake-screen");
+    void document.body.offsetWidth;
+    document.body.classList.add("shake-screen");
+  }
+
+  const startTime = Date.now();
+  const clockChip = document.getElementById("clockChip");
+  const uptimeChip = document.getElementById("uptimeChip");
+
+  function updateClockAndUptime() {
+    const now = new Date();
+    const hh = String(now.getHours()).padStart(2, "0");
+    const mm = String(now.getMinutes()).padStart(2, "0");
+    const ss = String(now.getSeconds()).padStart(2, "0");
+    clockChip.textContent = `${hh}:${mm}:${ss}`;
+
+    const elapsedSec = Math.floor((Date.now() - startTime) / 1000);
+    const mins = Math.floor(elapsedSec / 60);
+    const secs = elapsedSec % 60;
+    uptimeChip.textContent = `UPTIME: ${String(mins).padStart(2, "0")}m ${String(secs).padStart(2, "0")}s`;
+  }
+  updateClockAndUptime();
+  setInterval(updateClockAndUptime, 1000);
+
+  const soundToggleBtn = document.getElementById("soundToggleBtn");
+  const soundIcon = document.getElementById("soundIcon");
+  const soundLabel = document.getElementById("soundLabel");
+
+  soundToggleBtn.addEventListener("click", () => {
+    soundEnabled = !soundEnabled;
+    soundToggleBtn.setAttribute("aria-pressed", String(!soundEnabled));
+    soundIcon.textContent = soundEnabled ? "🔊" : "🔇";
+    soundLabel.textContent = soundEnabled ? "SFX: ON" : "SFX: OFF";
+    if (soundEnabled) sfxClick();
+  });
+
+  const appMeta = {
+    sleep: {
+      title: "Sleep.exe — Hibernation Manager",
+      pid: "PID 4049",
+      hint: "TIP: Watch the meter climb toward 100% before it crashes down to 2% or a tiny number."
+    },
+    drama: {
+      title: "Drama.app — Emotional Plot Twist Engine",
+      pid: "PID 9999",
+      hint: "TIP: Try clicking 'Cancel Drama' and see if it actually listens."
+    },
+    brain: {
+      title: "BrainCells.log — Neural Diagnostics",
+      pid: "PID 0002",
+      hint: "TIP: Run a brain check to see what those 2 active braincells are doing right now."
+    },
+    birthday: {
+      title: "BirthdayCore.sys — Special Day Override",
+      pid: "PID 0101",
+      hint: "TIP(for being clueless like usual): Click celebrate button whenever you want a idk maze yayy cause we do maze yayyyy omg yayyy."
+    }
+  };
+
+  const tiles = document.querySelectorAll(".app-tile");
+  const views = document.querySelectorAll(".app-view");
+  const windowTitle = document.getElementById("windowTitle");
+  const windowPid = document.getElementById("windowPid");
+  const footerHint = document.getElementById("footerHint");
+  const leftTeaseBox = document.getElementById("leftTeaseBox");
+
+  const leftTeases = [
+    "hehheehe look who's snooping around her own lil brain... aww meraa baccha",
+    "warning: bro might get a mood swing",
+    "hehheehe don't blame me, Sleep.exe crashed on its own duhh mujhe mat dekho be motu",
+    "aww meraa baccha, even your OS knows you need a nap like always kamini."
+  ];
+
+  function openApp(appKey) {
+    sfxClick();
+    tiles.forEach((t) => t.classList.toggle("active", t.dataset.app === appKey));
+    views.forEach((v) => v.classList.toggle("active", v.id === `view-${appKey}`));
+    const info = appMeta[appKey];
+    if (info) {
+      windowTitle.textContent = info.title;
+      windowPid.textContent = info.pid;
+      footerHint.textContent = info.hint;
+    }
+    leftTeaseBox.textContent = leftTeases[Math.floor(Math.random() * leftTeases.length)];
+  }
+
+  tiles.forEach((tile) => {
+    tile.addEventListener("click", () => openApp(tile.dataset.app));
+  });
+
+  const SLEEP_EXCUSES = [
+    "aaj bahut padhliya",
+    "chakkar aare",
+    "gardan dard karri",
+    "aamra tang karri"
+  ];
+  const FINAL_SIGNOFF = "go to sleep while leaving me alone inn this cruel world moti😡😡";
+
+  let currentBattery = 4;
+  let isCharging = false;
+  let chargeTimer = null;
+  let crashCount = 0;
+
+  const sleepPctText = document.getElementById("sleepPctText");
+  const sleepMeterFill = document.getElementById("sleepMeterFill");
+  const sleepStatusSub = document.getElementById("sleepStatusSub");
+  const hibernationBadge = document.getElementById("hibernationBadge");
+  const sleepTeaseLine = document.getElementById("sleepTeaseLine");
+  const excuseReasonText = document.getElementById("excuseReasonText");
+  const excuseSignoffText = document.getElementById("excuseSignoffText");
+  const topBattChip = document.getElementById("topBattChip");
+  const tileBattTag = document.getElementById("tileBattTag");
+  const chargeBtn = document.getElementById("chargeBtn");
+  const forceFullBtn = document.getElementById("forceFullBtn");
+  const resetSleepBtn = document.getElementById("resetSleepBtn");
+
+  function renderBatteryUI(stateMode = "normal") {
+    const clamped = Math.max(0, Math.min(100, currentBattery));
+    sleepPctText.textContent = `${clamped}%`;
+    sleepMeterFill.style.width = `${clamped}%`;
+    topBattChip.textContent = `BATT: ${clamped}%`;
+    tileBattTag.textContent = `${clamped}%`;
+
+    sleepPctText.classList.remove("charging", "charged");
+    if (stateMode === "charging") {
+      sleepPctText.classList.add("charging");
+      topBattChip.classList.remove("low-batt");
+      hibernationBadge.textContent = "Charging... Almost Awake?";
+    } else if (stateMode === "charged") {
+      sleepPctText.classList.add("charged");
+      topBattChip.classList.remove("low-batt");
+      hibernationBadge.textContent = "Full Charge Unlocked!";
+    } else {
+      topBattChip.classList.toggle("low-batt", clamped <= 15);
+      hibernationBadge.textContent =
+        clamped <= 10 ? "Hibernation Mode: Active" : `Battery Level: ${clamped}%`;
+    }
+  }
+
+  function triggerSleepCrash() {
+    clearInterval(chargeTimer);
+    chargeTimer = null;
+    isCharging = false;
+
+    const peakBeforeDrop = Math.floor(Math.random() * 10) + 89;
+    currentBattery = peakBeforeDrop;
+    renderBatteryUI("charging");
+
+    const reason = SLEEP_EXCUSES[crashCount % SLEEP_EXCUSES.length];
+    crashCount += 1;
+
+    setTimeout(() => {
+      const crashPool = [2, 2, 1, 3, 4, 5];
+      const dropTo = crashPool[Math.floor(Math.random() * crashPool.length)];
+      currentBattery = dropTo;
+      renderBatteryUI("normal");
+      sfxCrash();
+      triggerShake();
+
+      sleepStatusSub.textContent = `Crashed at ${peakBeforeDrop}% right before 100% -> dropped to ${dropTo}%!`;
+      sleepTeaseLine.textContent = `hehheehe reached ${peakBeforeDrop}% and folded like a lawn chair... aww meraa baccha!`;
+      excuseReasonText.textContent = `CRASH REASON (${crashCount}): "${reason}"`;
+      excuseSignoffText.textContent = FINAL_SIGNOFF;
+
+      chargeBtn.disabled = false;
+      forceFullBtn.disabled = false;
+    }, 260);
+  }
+
+  chargeBtn.addEventListener("click", () => {
+    if (isCharging) return;
+    ensureAudioContext();
+    isCharging = true;
+    chargeBtn.disabled = true;
+    forceFullBtn.disabled = true;
+
+    const targetPeak = Math.floor(Math.random() * 7) + 92;
+    if (currentBattery >= targetPeak - 4) {
+      currentBattery = 4;
+    }
+    sleepStatusSub.textContent = "Charging battery... don't jinx it!";
+    sleepTeaseLine.textContent = "hehheehe hold on, watching it climb toward 100%...";
+
+    chargeTimer = setInterval(() => {
+      const step = Math.floor(Math.random() * 11) + 7;
+      currentBattery = Math.min(targetPeak, currentBattery + step);
+      renderBatteryUI("charging");
+      sfxChargeTick(currentBattery);
+
+      if (currentBattery >= targetPeak) {
+        triggerSleepCrash();
+      }
+    }, 170);
+  });
+
+  forceFullBtn.addEventListener("click", () => {
+    clearInterval(chargeTimer);
+    chargeTimer = null;
+    isCharging = false;
+
+    if (crashCount < 2) {
+      currentBattery = 99;
+      renderBatteryUI("charging");
+      setTimeout(() => {
+        const reason = SLEEP_EXCUSES[(crashCount + 1) % SLEEP_EXCUSES.length];
+        crashCount += 1;
+        const dropTo = Math.random() < 0.65 ? 2 : Math.floor(Math.random() * 4) + 1;
+        currentBattery = dropTo;
+        renderBatteryUI("normal");
+        sfxCrash();
+        triggerShake();
+        sleepStatusSub.textContent = `Hit 99% and still dropped to ${dropTo}%! Nice try.`;
+        sleepTeaseLine.textContent = "hehheehe thought you could cheat Sleep.exe? aww meraa baccha!";
+        excuseReasonText.textContent = `CRASH REASON: "${reason}"`;
+        excuseSignoffText.textContent = FINAL_SIGNOFF;
+      }, 280);
+    } else {
+      currentBattery = 100;
+      renderBatteryUI("charged");
+      sfxCelebrate();
+      sleepStatusSub.textContent = "Okay fine, 100% charged—now actually go to sleep!";
+      sleepTeaseLine.textContent = "hehheehe okay okay you beat the crash this time, aww meraa baccha!";
+      excuseReasonText.textContent = "SYSTEM OVERRIDE: Battery actually hit 100%!";
+      excuseSignoffText.textContent = FINAL_SIGNOFF;
+    }
+  });
+
+  resetSleepBtn.addEventListener("click", () => {
+    clearInterval(chargeTimer);
+    chargeTimer = null;
+    isCharging = false;
+    chargeBtn.disabled = false;
+    forceFullBtn.disabled = false;
+    currentBattery = 4;
+    renderBatteryUI("normal");
+    sfxClick();
+    sleepStatusSub.textContent = "Waiting for someone to actually sleep properly...";
+    sleepTeaseLine.textContent = "hehheehe back to 4% hibernation mode!";
+    excuseReasonText.textContent = "Sleep.exe reset cleanly to 4%.";
+    excuseSignoffText.textContent = "";
+  });
+
+  renderBatteryUI("normal");
+
+  const DRAMA_TWISTS = [
+    {
+      quote: "\"I'm not mad. Do whatever you want.\"",
+      sub: "Translation: She is 100% mad and expecting an apology within 4 seconds."
+    },
+    {
+      quote: "\"ok.\"",
+      sub: "A single period doing more emotional damage than a 500-word essay."
+    },
+    {
+      quote: "\"No it's fine, really kuch nhi hua.\"",
+      sub: "Narrator: Worry immediately. Bring snacks. rethink and tell me everything."
+    },
+    {
+      quote: "\"Why did you say it like that??\"",
+      sub: "Said in response to a completely normal, innocent text."
+    },
+    {
+      quote: "\"januuuu bahut thaki hoon imma take a 10 minutes nap.\"",
+      sub: "AND: Either asleep for 4 hours or staring at the ceiling plotting against me(bhola baccha btw)."
+    },
+    {
+      quote: "\"kuch nhi chhodo.\"",
+      sub: "hehheehe nobody is forgetting anything—she remembers every detail."
+    }
+  ];
+
+  const CANCEL_DRAMA_RESPONSES = [
+    "Cancel Drama failed: Drama is a core dependency of AimeenOS.",
+    "ERROR 409: Cannot cancel drama while mood is 'cute and angry'.",
+    "hehheehe nice try! Drama.app just multiplied by two.",
+    "aww meraa baccha, drama isn't a bug—it's a birthday feature!"
+  ];
+
+  let dramaCount = 0;
+  let cancelAttempts = 0;
+
+  const dramaCounterText = document.getElementById("dramaCounterText");
+  const dramaStatusBadge = document.getElementById("dramaStatusBadge");
+  const dramaQuoteText = document.getElementById("dramaQuoteText");
+  const dramaSubText = document.getElementById("dramaSubText");
+  const dramaHistory = document.getElementById("dramaHistory");
+  const plotTwistBtn = document.getElementById("plotTwistBtn");
+  const cancelDramaBtn = document.getElementById("cancelDramaBtn");
+
+  function pushDramaLog(text) {
+    const item = document.createElement("div");
+    item.className = "drama-log-item";
+    item.textContent = text;
+    dramaHistory.prepend(item);
+  }
+
+  plotTwistBtn.addEventListener("click", () => {
+    dramaCount += 1;
+    const pick = DRAMA_TWISTS[Math.floor(Math.random() * DRAMA_TWISTS.length)];
+    dramaCounterText.textContent = `PLOT TWISTS TRIGGERED: ${dramaCount}`;
+    dramaStatusBadge.textContent = dramaCount >= 4 ? "STATUS: MAXIMUM DRAMA" : "STATUS: ACTIVE";
+    dramaQuoteText.textContent = pick.quote;
+    dramaSubText.textContent = pick.sub;
+    sfxDrama();
+    triggerShake();
+    pushDramaLog(`[TWIST #${dramaCount}] ${pick.quote}`);
+  });
+
+  cancelDramaBtn.addEventListener("click", () => {
+    const msg = CANCEL_DRAMA_RESPONSES[cancelAttempts % CANCEL_DRAMA_RESPONSES.length];
+    cancelAttempts += 1;
+    dramaStatusBadge.textContent = "STATUS: REFUSED TO CANCEL";
+    dramaSubText.textContent = msg;
+    sfxCrash();
+    pushDramaLog(`[CANCEL BLOCKED] ${msg}`);
+  });
+
+  const BRAIN_CHECKS = [
+    "Cell #1 is arguing with Cell #2 over who gets the last bite.",
+    "current mood: cute and angry — verified with 100% precision.",
+    "hehheehe scan complete: zero thoughts of going to bed on time.",
+    "aww meraa baccha, both braincells are working overtime looking cute.",
+    "Alert: Sudden craving detected. Recommend immediate pampering."
+  ];
+  const SNACK_STATES = ["Critically Low", "Emergency Mode", "Thinking About khana thusna", "Stolen By Aimeen"];
+
+  let logSeq = 4;
+  const brainLogTerminal = document.getElementById("brainLogTerminal");
+  const runBrainCheckBtn = document.getElementById("runBrainCheckBtn");
+  const clearBrainLogBtn = document.getElementById("clearBrainLogBtn");
+  const snackStatusVal = document.getElementById("snackStatusVal");
+
+  function appendBrainLine(tagClass, tag, message) {
+    const now = new Date();
+    const stamp = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}:${String(now.getSeconds()).padStart(2, "0")}`;
+    const line = document.createElement("div");
+    line.className = "log-line";
+    line.innerHTML = `<span class="ts">[${stamp}]</span><span class="${tagClass}">${tag}</span> ${message}`;
+    brainLogTerminal.appendChild(line);
+    brainLogTerminal.scrollTop = brainLogTerminal.scrollHeight;
+    logSeq += 1;
+  }
+
+  runBrainCheckBtn.addEventListener("click", () => {
+    sfxClick();
+    const msg = BRAIN_CHECKS[Math.floor(Math.random() * BRAIN_CHECKS.length)];
+    const snack = SNACK_STATES[Math.floor(Math.random() * SNACK_STATES.length)];
+    snackStatusVal.textContent = snack;
+    appendBrainLine("ok", `CHK#${logSeq}`, "2 active braincells online.");
+    appendBrainLine("cute", "MOOD", "current mood: cute and angry.");
+    appendBrainLine("warn", "NOTE", msg);
+  });
+
+  clearBrainLogBtn.addEventListener("click", () => {
+    sfxClick();
+    brainLogTerminal.innerHTML = "";
+    appendBrainLine("ok", "INIT", "Log cleared. 2 active braincells still present.");
+    appendBrainLine("cute", "MOOD", "current mood: cute and angry.");
+  });
+
+  const confettiLayer = document.getElementById("confettiLayer");
+  const celebrateBtn = document.getElementById("celebrateBtn");
+  const complimentTeaseBtn = document.getElementById("complimentTeaseBtn");
+  const bdayHeadline = document.getElementById("bdayHeadline");
+  const bdayCopy = document.getElementById("bdayCopy");
+
+  const CHEEKY_NOTES = [
+    "hehheehe happy birthday to the gurl whose 'current mood: cute and angry' is my favorite daily update. aww meraa baccha, stay blessed and stay mine!",
+    "You get extra birthday points today—even if Sleep.exe crashes at 97% and blames 'chakkar aare' or 'aamra tang karri'. cutuuu",
+    "Happy Birthdayyyy aimuuu Wishing you to just stay happpy😭😭, zero overthinking, and full battery without crashing to 2%."
+  ];
+  let noteIdx = 0;
+
+  function spawnConfetti() {
+    const colors = ["#f3c2d8", "#cbbaff", "#f6dfa8", "#34d399", "#ff6b8b"];
+    for (let i = 0; i < 42; i += 1) {
+      const piece = document.createElement("div");
+      piece.className = "confetti-piece";
+      piece.style.left = `${Math.random() * 100}vw`;
+      piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+      piece.style.setProperty("--drift", `${(Math.random() - 0.5) * 140}px`);
+      const dur = (Math.random() * 1.3 + 1.5).toFixed(2);
+      piece.style.animationDuration = `${dur}s`;
+      piece.style.animationDelay = `${(Math.random() * 0.35).toFixed(2)}s`;
+      confettiLayer.appendChild(piece);
+      setTimeout(() => piece.remove(), (parseFloat(dur) + 0.5) * 1000);
+    }
+  }
+
+  celebrateBtn.addEventListener("click", () => {
+    sfxCelebrate();
+    spawnConfetti();
+    bdayHeadline.textContent = "Happy Birthday, Aimeen! 🎉";
+  });
+
+  complimentTeaseBtn.addEventListener("click", () => {
+    sfxClick();
+    bdayCopy.textContent = CHEEKY_NOTES[noteIdx % CHEEKY_NOTES.length];
+    noteIdx += 1;
+  });
+})();
+</script>
+</body>
+</html>

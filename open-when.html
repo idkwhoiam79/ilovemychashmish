@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080b18">
+<title>open when... — aimeen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Sans+Devanagari:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#080b18;
+  --surface:rgba(255,255,255,.045);
+  --surface-hover:rgba(200,184,255,.09);
+  --border:rgba(255,255,255,.13);
+  --ink:#f6ede3;
+  --muted:#c4bfd6;
+  --lav:#cbbaff;
+  --pink:#f3c2d8;
+  --gold:#f6dfa8;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'Cormorant Garamond','Noto Sans Devanagari',Georgia,serif;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+#stars{
+  position:fixed;
+  inset:0;
+  z-index:-2;
+  pointer-events:none;
+  background:
+    radial-gradient(circle at 50% 8%,rgba(126,108,214,.22),transparent 46%),
+    radial-gradient(ellipse at 50% 0%,#1d2142,#0b1022 58%,#070a14 100%);
+}
+.star{
+  position:absolute;
+  border-radius:50%;
+  background:#fff;
+  animation:twinkle var(--d,3.5s) ease-in-out infinite alternate;
+}
+@keyframes twinkle{
+  from{opacity:.2;transform:scale(.75)}
+  to{opacity:.9;transform:scale(1.15)}
+}
+.wrap{
+  max-width:860px;
+  margin:0 auto;
+  padding:72px 22px 92px;
+}
+.top-bar{
+  display:flex;
+  justify-content:center;
+  margin-bottom:28px;
+}
+.back-link{
+  border:1px solid rgba(203,186,255,.65);
+  background:linear-gradient(135deg,#d3c6ff,#b7a4fa);
+  color:#141126;
+  padding:11px 22px;
+  border-radius:999px;
+  font-family:'Plus Jakarta Sans',Arial,sans-serif;
+  font-size:11px;
+  font-weight:500;
+  letter-spacing:1.4px;
+  text-transform:uppercase;
+  text-decoration:none;
+  display:inline-block;
+  transition:transform .2s ease,box-shadow .2s ease;
+}
+.back-link:hover{
+  transform:translateY(-2px);
+  box-shadow:0 10px 26px rgba(183,164,250,.3);
+}
+.kicker{
+  color:var(--pink);
+  font-family:'Plus Jakarta Sans',Arial,sans-serif;
+  font-size:10.5px;
+  font-weight:500;
+  letter-spacing:3.2px;
+  text-transform:uppercase;
+  text-align:center;
+}
+h1{
+  text-align:center;
+  font-size:clamp(36px,7vw,60px);
+  font-weight:400;
+  margin:12px 0 14px;
+}
+h1 em{
+  color:var(--lav);
+  font-style:italic;
+  font-weight:400;
+}
+.intro{
+  text-align:center;
+  color:var(--muted);
+  font-family:'Plus Jakarta Sans',Arial,sans-serif;
+  font-size:14px;
+  line-height:1.7;
+  max-width:540px;
+  margin:0 auto 42px;
+}
+.envelope-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:18px;
+}
+.envelope-card{
+  border:1px solid var(--border);
+  background:linear-gradient(160deg,var(--surface),rgba(200,184,255,.045));
+  border-radius:22px;
+  padding:28px 24px;
+  text-align:left;
+  cursor:pointer;
+  transition:transform .22s ease,background .22s ease,border-color .22s ease,box-shadow .22s ease;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:14px;
+}
+.envelope-card:hover{
+  transform:translateY(-3px);
+  background:var(--surface-hover);
+  border-color:rgba(203,186,255,.42);
+  box-shadow:0 16px 40px rgba(0,0,0,.35);
+}
+.envelope-card.active{
+  border-color:rgba(246,223,168,.65);
+  background:linear-gradient(160deg,rgba(203,186,255,.12),rgba(243,194,216,.06));
+}
+.envelope-card:last-child:nth-child(odd){
+  grid-column:1 / -1;
+  max-width:420px;
+  width:100%;
+  margin:0 auto;
+}
+.env-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+.env-tag{
+  color:var(--gold);
+  font-family:'Plus Jakarta Sans',Arial,sans-serif;
+  font-size:10px;
+  font-weight:500;
+  letter-spacing:2.2px;
+  text-transform:uppercase;
+}
+.env-seal{
+  font-size:20px;
+  filter:drop-shadow(0 0 10px rgba(246,223,168,.35));
+}
+.env-title{
+  font-size:25px;
+  font-weight:400;
+  line-height:1.25;
+  color:var(--ink);
+  margin:0;
+}
+.env-hint{
+  font-family:'Plus Jakarta Sans',Arial,sans-serif;
+  font-size:12px;
+  color:var(--lav);
+  letter-spacing:.4px;
+}
+.letter-modal{
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:30;
+  background:rgba(5,7,17,.82);
+  backdrop-filter:blur(10px);
+  padding:22px;
+  align-items:center;
+  justify-content:center;
+  animation:fadeIn .25s ease;
+}
+.letter-modal.open{
+  display:flex;
+}
+.letter-sheet{
+  position:relative;
+  width:100%;
+  max-width:600px;
+  max-height:86svh;
+  overflow-y:auto;
+  border:1px solid rgba(246,223,168,.35);
+  background:linear-gradient(165deg,#131734,#0b0f24 70%,#15122b);
+  border-radius:26px;
+  padding:38px 30px 34px;
+  box-shadow:0 24px 80px rgba(0,0,0,.65),0 0 40px rgba(203,186,255,.14);
+}
+.close-btn{
+  position:absolute;
+  top:18px;
+  right:18px;
+  border:1px solid rgba(203,186,255,.35);
+  background:rgba(255,255,255,.06);
+  color:var(--ink);
+  width:34px;
+  height:34px;
+  border-radius:50%;
+  font-family:'Plus Jakarta Sans',Arial,sans-serif;
+  font-size:14px;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.close-btn:hover{
+  background:rgba(203,186,255,.18);
+}
+.sheet-kicker{
+  color:var(--pink);
+  font-family:'Plus Jakarta Sans',Arial,sans-serif;
+  font-size:10px;
+  font-weight:500;
+  letter-spacing:2.8px;
+  text-transform:uppercase;
+  margin-bottom:8px;
+}
+.sheet-title{
+  font-size:clamp(26px,4.5vw,34px);
+  font-weight:400;
+  line-height:1.2;
+  margin:0 0 20px;
+  padding-right:34px;
+  color:var(--gold);
+}
+.sheet-body{
+  color:var(--ink);
+  font-size:clamp(18px,2.6vw,21px);
+  line-height:1.85;
+  white-space:pre-line;
+  margin:0 0 24px;
+}
+.sheet-sign{
+  color:var(--lav);
+  font-style:italic;
+  font-size:19px;
+  text-align:right;
+  margin:0;
+}
+@keyframes fadeIn{
+  from{opacity:0;transform:translateY(6px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@media(max-width:640px){
+  .envelope-grid{grid-template-columns:1fr}
+  .envelope-card:last-child:nth-child(odd){max-width:none}
+  .wrap{padding:56px 18px 72px}
+  .letter-sheet{padding:32px 22px 28px}
+}
+</style>
+</head>
+<body>
+<div id="stars"></div>
+
+<div class="wrap">
+  <div class="top-bar">
+    <a class="back-link" href="index.html">← Back to main page</a>
+  </div>
+  <div class="kicker">sealed just for my aimuu</div>
+  <h1>open <em>when...</em></h1>
+  <p class="intro">pick whichever envelope matches what your heart is feeling right now.</p>
+
+  <div class="envelope-grid" id="envelopeGrid"></div>
+</div>
+
+<div class="letter-modal" id="letterModal" onclick="if(event.target===this)closeEnvelope()">
+  <div class="letter-sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <button type="button" class="close-btn" onclick="closeEnvelope()" aria-label="Close letter">✕</button>
+    <div class="sheet-kicker" id="sheetTag">ENVELOPE 01</div>
+    <h2 class="sheet-title" id="sheetTitle"></h2>
+    <p class="sheet-body" id="sheetBody"></p>
+    <p class="sheet-sign" id="sheetSign"></p>
+  </div>
+</div>
+
+<script>
+const holder=document.getElementById('stars');
+for(let i=0;i<115;i++){
+  const s=document.createElement('i');
+  const size=(1.5+Math.random()*2).toFixed(1);
+  s.className='star';
+  s.style.width=size+'px';
+  s.style.height=size+'px';
+  s.style.left=(Math.random()*100)+'%';
+  s.style.top=(Math.random()*100)+'%';
+  s.style.setProperty('--d',(2.5+Math.random()*4)+'s');
+  s.style.animationDelay=(Math.random()*4)+'s';
+  holder.appendChild(s);
+}
+
+// ============================================================
+// WRITE YOUR HEARTFELT NOTES FOR EACH ENVELOPE RIGHT HERE
+// Use \n\n inside "message" whenever you want a new paragraph.
+// ============================================================
+const envelopes=[
+  {
+    tag:"ENVELOPE 01",
+    seal:"🤍",
+    title:"Open when you're having a rough day",
+    message:"aimuuuu i know you get tired after waking up jaldi then coaching then padhai then my babyy has to take care of the house abd then after doing all this you have to talk to me ik how stressful it is januuu but you dont have to push yourself too hard if smt bad happens just think about smt you love the most always find a reason to smile or like you do be a reason from someone's smile",
+    sign:"— always yours"
+  },
+  {
+    tag:"ENVELOPE 02",
+    seal:"📚",
+    title:"Open when you're overthinking / stressed about padhai",
+    message:"babyyy im so fucking loyal for you i dont even look at anyone i tell you everything everytime please dont overthink about me leaving ever and stress?? my babyyyy is the strongest person i have ever known but if you feel thaki thaki do smt you love what a youttube scroll pinterest order smt whatever you love just stay happyyy",
+    sign:"— your biggest cheerleader"
+  },
+  {
+    tag:"ENVELOPE 03",
+    seal:"🌙",
+    title:"Open when you miss me",
+    message:"aimuu no matter what happens i'll always be with you in everything even if i cant text or cant reply i'll always be with you; you are my everything im not leaving you ever in this lifetime dont ever worryyyyy and missing be is impossible cause im just a text away and your jini pops up with one call from his master hehhehehehe i love you",
+    sign:"— right beside you"
+  },
+  {
+    tag:"ENVELOPE 04",
+    seal:"🫂",
+    title:"Open when your parents scold you",
+    message:"myyy babyy gets scolded for no reason i understand it januuu but they are your parents you dont have to take their gussa seriously they think about you they care for you and like i told you before jitno se apko pareshan kiya we'll trouble them back dont worryyy but all i want you to is not to cryyy and not to worryyy hold it till you text me  then i can try to do smt for my cutuu but first things first dont worryyy they love you we love you.",
+    sign:"— always in your corner"
+  },
+  {
+    tag:"ENVELOPE 05",
+    seal:"✨",
+    title:"Open when you are sad",
+    message:"ik from everything jo aajkal ho raha hai kuch mahino se my babyyyy is not that happyy like she used to be januuu but no amount of heartbreaks can ever make us unloving and unhappy we are going to stay happy no matter what its ous no is stealing your happiness from you ITS YOUR AND ONLY YOURS no ones to torment take it on ego no one should stop you from being happyyy",
+    sign:"— forever yours"
+  }
+];
+
+const grid=document.getElementById('envelopeGrid');
+envelopes.forEach((env,idx)=>{
+  const card=document.createElement('div');
+  card.className='envelope-card';
+  card.setAttribute('role','button');
+  card.setAttribute('tabindex','0');
+  card.onclick=()=>openEnvelope(idx);
+  card.onkeydown=(e)=>{
+    if(e.key==='Enter'||e.key===' '){
+      e.preventDefault();
+      openEnvelope(idx);
+    }
+  };
+
+  card.innerHTML=
+    '<div class="env-top">'
+      +'<span class="env-tag">'+env.tag+'</span>'
+      +'<span class="env-seal">'+env.seal+'</span>'
+    +'</div>'
+    +'<h2 class="env-title">'+env.title+'</h2>'
+    +'<div class="env-hint">Tap to unseal ✦</div>';
+
+  grid.appendChild(card);
+});
+
+function openEnvelope(idx){
+  const env=envelopes[idx];
+  if(!env) return;
+  document.getElementById('sheetTag').textContent=env.tag;
+  document.getElementById('sheetTitle').textContent=env.title;
+  document.getElementById('sheetBody').textContent=env.message;
+  document.getElementById('sheetSign').textContent=env.sign || "";
+  document.getElementById('letterModal').classList.add('open');
+}
+
+function closeEnvelope(){
+  document.getElementById('letterModal').classList.remove('open');
+}
+
+document.addEventListener('keydown',(e)=>{
+  if(e.key==='Escape') closeEnvelope();
+});
+</script>
+</body>
+</html>

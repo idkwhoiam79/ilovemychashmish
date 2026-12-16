@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080b18">
+<title>things you probably don't notice about yourself — aimeen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Sans+Devanagari:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#080b18;
+  --surface:rgba(255,255,255,.045);
+  --surface-hover:rgba(200,184,255,.085);
+  --border:rgba(255,255,255,.13);
+  --ink:#f6ede3;
+  --muted:#c4bfd6;
+  --lav:#cbbaff;
+  --pink:#f3c2d8;
+  --gold:#f6dfa8;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'Cormorant Garamond','Noto Sans Devanagari',Georgia,serif;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+#stars{
+  position:fixed;
+  inset:0;
+  z-index:-2;
+  pointer-events:none;
+  background:
+    radial-gradient(circle at 50% 8%,rgba(126,108,214,.22),transparent 46%),
+    radial-gradient(ellipse at 50% 0%,#1d2142,#0b1022 58%,#070a14 100%);
+}
+.star{
+  position:absolute;
+  border-radius:50%;
+  background:#fff;
+  animation:twinkle var(--d,3.5s) ease-in-out infinite alternate;
+}
+@keyframes twinkle{
+  from{opacity:.2;transform:scale(.75)}
+  to{opacity:.9;transform:scale(1.15)}
+}
+.wrap{
+  max-width:860px;
+  margin:0 auto;
+  padding:72px 22px 92px;
+}
+.top-bar{
+  display:flex;
+  justify-content:center;
+  margin-bottom:28px;
+}
+.back-link{
+  border:1px solid rgba(203,186,255,.65);
+  background:linear-gradient(135deg,#d3c6ff,#b7a4fa);
+  color:#141126;
+  padding:11px 22px;
+  border-radius:999px;
+  font-family:'Plus Jakarta Sans',Arial,sans-serif;
+  font-size:11px;
+  font-weight:500;
+  letter-spacing:1.4px;
+  text-transform:uppercase;
+  text-decoration:none;
+  display:inline-block;
+  transition:transform .2s ease,box-shadow .2s ease;
+}
+.back-link:hover{
+  transform:translateY(-2px);
+  box-shadow:0 10px 26px rgba(183,164,250,.3);
+}
+.kicker{
+  color:var(--pink);
+  font-family:'Plus Jakarta Sans',Arial,sans-serif;
+  font-size:10.5px;
+  font-weight:500;
+  letter-spacing:3.2px;
+  text-transform:uppercase;
+  text-align:center;
+}
+h1{
+  text-align:center;
+  font-size:clamp(34px,6.5vw,56px);
+  font-weight:400;
+  line-height:1.12;
+  margin:12px 0 14px;
+}
+h1 em{
+  color:var(--lav);
+  font-style:italic;
+  font-weight:400;
+}
+.intro{
+  text-align:center;
+  color:var(--muted);
+  font-family:'Plus Jakarta Sans',Arial,sans-serif;
+  font-size:14px;
+  line-height:1.7;
+  max-width:560px;
+  margin:0 auto 40px;
+}
+.unnoticed-list{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:18px;
+}
+.unnoticed-card{
+  border:1px solid var(--border);
+  background:linear-gradient(160deg,var(--surface),rgba(200,184,255,.045));
+  border-radius:22px;
+  padding:26px 22px;
+  transition:transform .22s ease,background .22s ease,border-color .22s ease;
+}
+.unnoticed-card:hover{
+  transform:translateY(-3px);
+  background:var(--surface-hover);
+  border-color:rgba(203,186,255,.38);
+}
+.unnoticed-card.featured-card{
+  grid-column:1 / -1;
+  border-color:rgba(246,223,168,.38);
+  background:linear-gradient(160deg,rgba(203,186,255,.08),rgba(243,194,216,.05));
+}
+.card-star{
+  color:var(--gold);
+  font-size:14px;
+  margin-bottom:10px;
+}
+.card-heading{
+  font-size:25px;
+  font-weight:400;
+  line-height:1.25;
+  color:var(--ink);
+  margin:0 0 10px;
+}
+.card-text{
+  color:var(--muted);
+  font-family:'Plus Jakarta Sans',Arial,sans-serif;
+  font-size:13.5px;
+  line-height:1.72;
+  margin:0;
+  white-space:pre-line;
+}
+.closing-note{
+  max-width:640px;
+  margin:38px auto 0;
+  padding:26px 24px;
+  text-align:center;
+  border:1px solid rgba(243,194,216,.28);
+  border-radius:22px;
+  background:linear-gradient(160deg,rgba(203,186,255,.07),rgba(243,194,216,.05));
+  color:var(--ink);
+  font-family:'Plus Jakarta Sans',Arial,sans-serif;
+  font-size:14px;
+  line-height:1.75;
+}
+@keyframes fadeIn{
+  from{opacity:0;transform:translateY(6px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@media(max-width:680px){
+  .unnoticed-list{grid-template-columns:1fr}
+  .wrap{padding:56px 18px 72px}
+}
+</style>
+</head>
+<body>
+<div id="stars"></div>
+
+<div class="wrap">
+  <div class="top-bar">
+    <a class="back-link" href="index.html">← Back to main page</a>
+  </div>
+  <div class="kicker">what i see even when you overlook it</div>
+  <h1>things you probably don't notice <em>about yourself</em></h1>
+  <p class="intro">you brush off so many parts of who you are, aimuu—here is everything i see clearly every single day.</p>
+
+  <div class="unnoticed-list" id="unnoticedList"></div>
+
+  <p class="closing-note">even when nobody else claps or notices what you put into your studies and your heart, i see every bit of it—and i am endlessly proud of you.</p>
+</div>
+
+<script>
+const holder=document.getElementById('stars');
+for(let i=0;i<115;i++){
+  const s=document.createElement('i');
+  const size=(1.5+Math.random()*2).toFixed(1);
+  s.className='star';
+  s.style.width=size+'px';
+  s.style.height=size+'px';
+  s.style.left=(Math.random()*100)+'%';
+  s.style.top=(Math.random()*100)+'%';
+  s.style.setProperty('--d',(2.5+Math.random()*4)+'s');
+  s.style.animationDelay=(Math.random()*4)+'s';
+  holder.appendChild(s);
+}
+
+// ============================================================
+// EDIT ANY ITEM IN THIS LIST RIGHT HERE IN VS CODE
+// ============================================================
+const unnoticedThings=[
+  {
+    featured:true,
+    title:"How insanely hard you work on your studies—even when your parents don't notice",
+    note:"You put real hours, focus, and grit into your padhai even when you're tired, even when pressure is heavy, and even when your parents don't notice how hard you're actually trying. I notice it. Every single time. I am SO proud of your hard work, aimuu—you don't need anyone else's blind spot to define how much effort you're putting in."
+  },
+  {
+    featured:true,
+    title:"How deeply you love me—even when you think you don't",
+    note:"Sometimes you doubt yourself or feel like you aren't showing enough, thinking you don't love me as much as you should. You love me more than anything—and I see it in every text, every effort, every time you check on me, and every way you care."
+  },
+  {
+    title:"All the little things you do for me",
+    note:"You think your small efforts aren't a big deal, but I see every single one. Making time when things are messy, checking in when you're drained, coming back to me—none of it slips past me."
+  },
+  {
+    title:"How genuinely kind you are",
+    note:"Your heart is soft and real even when life around you isn't. You care without keeping score and want good things for people even on days you feel weighed down."
+  },
+  {
+    title:"How naturally beautiful you are",
+    note:"You don't see yourself the way i do when i open your photo. Even when you feel plain, sleepy, or off-guard, to me you look unreal."
+  },
+  {
+    title:"How deeply empathetic you feel",
+    note:"You feel what others go through so strongly—you read moods, understand pain, and carry empathy that most people never even learn."
+  },
+  {
+    title:"How smart you actually are",
+    note:"Between your mind, how fast you pick things up, and how much you push yourself to learn and grow, you are way sharper and more capable than you give yourself credit for."
+  },
+  {
+    title:"How quietly strong you stay",
+    note:"You hold back so much and keep moving forward even when things feel heavy. That quiet strength in you is something rare."
+  }
+];
+
+const listEl=document.getElementById('unnoticedList');
+unnoticedThings.forEach((item)=>{
+  const card=document.createElement('article');
+  card.className='unnoticed-card'+(item.featured ? ' featured-card' : '');
+  card.innerHTML=
+    '<div class="card-star">✦</div>'
+    +'<h2 class="card-heading"></h2>'
+    +'<p class="card-text"></p>';
+  card.querySelector('.card-heading').textContent=item.title;
+  card.querySelector('.card-text').textContent=item.note;
+  listEl.appendChild(card);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,1166 @@
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080b18">
+<title>escape the overthinking room — aimeen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Sans+Devanagari:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#080b18;
+  --surface:rgba(255,255,255,.045);
+  --border:rgba(255,255,255,.13);
+  --ink:#f6ede3;
+  --muted:#c4bfd6;
+  --lav:#cbbaff;
+  --pink:#f3c2d8;
+  --gold:#f6dfa8;
+  --mint:#34d399;
+  --alert:#ff6b8b;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  min-height:100svh;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'Cormorant Garamond','Noto Sans Devanagari',Georgia,serif;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  transition:background .8s ease;
+}
+body.celebration-mode{
+  background:
+    radial-gradient(circle at 50% 10%,rgba(246,223,168,.26),transparent 48%),
+    radial-gradient(ellipse at 50% 0%,#2d2058,#141938 60%,#080b18 100%);
+}
+#stars{
+  position:fixed;
+  inset:0;
+  z-index:-2;
+  pointer-events:none;
+  background:
+    radial-gradient(circle at 50% 8%,rgba(126,108,214,.24),transparent 46%),
+    radial-gradient(ellipse at 50% 0%,#1d2142,#0b1022 58%,#070a14 100%);
+}
+.star{
+  position:absolute;
+  border-radius:50%;
+  background:#fff;
+  animation:twinkle var(--d,3.5s) ease-in-out infinite alternate;
+}
+@keyframes twinkle{
+  from{opacity:.2;transform:scale(.75)}
+  to{opacity:.9;transform:scale(1.15)}
+}
+.app-shell{
+  width:100%;
+  max-width:860px;
+  margin:0 auto;
+  padding:28px 20px 72px;
+}
+.top-bar{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:26px;
+}
+.back-link{
+  color:var(--muted);
+  text-decoration:none;
+  font-family:'Plus Jakarta Sans',Arial,sans-serif;
+  font-size:11px;
+  letter-spacing:1.6px;
+  text-transform:uppercase;
+  padding:8px 14px;
+  border-radius:999px;
+  border:1px solid rgba(203,186,255,.32);
+  background:rgba(255,255,255,.04);
+  transition:all .2s ease;
+}
+.back-link:hover{
+  color:var(--gold);
+  border-color:rgba(246,223,168,.65);
+}
+.utility-controls{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.pill-btn{
+  padding:8px 14px;
+  border-radius:999px;
+  border:1px solid rgba(203,186,255,.35);
+  background:rgba(255,255,255,.05);
+  color:var(--ink);
+  font-family:'Plus Jakarta Sans',Arial,sans-serif;
+  font-size:11px;
+  letter-spacing:1.2px;
+  text-transform:uppercase;
+  cursor:pointer;
+  transition:all .2s ease;
+}
+.pill-btn:hover{
+  border-color:var(--gold);
+  background:rgba(203,186,255,.14);
+}
+.room-header,.stage-card{
+  border:1px solid var(--border);
+  background:linear-gradient(160deg,var(--surface),rgba(200,184,255,.05));
+  border-radius:24px;
+  padding:32px 24px;
+  box-shadow:0 20px 60px rgba(0,0,0,.35);
+  margin-bottom:20px;
+}
+.kicker{
+  color:var(--pink);
+  font-family:'Plus Jakarta Sans',Arial,sans-serif;
+  font-size:10.5px;
+  font-weight:500;
+  letter-spacing:3.2px;
+  text-transform:uppercase;
+  text-align:center;
+}
+h1{
+  text-align:center;
+  font-size:clamp(34px,6.2vw,54px);
+  font-weight:400;
+  margin:10px 0 10px;
+  line-height:1.1;
+}
+h1 em{
+  color:var(--lav);
+  font-style:italic;
+}
+.room-subtitle{
+  text-align:center;
+  color:var(--muted);
+  font-family:'Plus Jakarta Sans',Arial,sans-serif;
+  font-size:14px;
+  line-height:1.7;
+  max-width:560px;
+  margin:0 auto 22px;
+}
+.lock-stepper{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
+}
+@media(min-width:600px){
+  .lock-stepper{grid-template-columns:repeat(4,1fr)}
+}
+.step-chip{
+  padding:10px 12px;
+  border-radius:999px;
+  border:1px solid var(--border);
+  background:rgba(255,255,255,.03);
+  font-family:'Plus Jakarta Sans',Arial,sans-serif;
+  font-size:11px;
+  letter-spacing:1.2px;
+  text-transform:uppercase;
+  text-align:center;
+  color:var(--muted);
+  transition:all .25s ease;
+}
+.step-chip.active{
+  border-color:rgba(246,223,168,.8);
+  background:rgba(203,186,255,.16);
+  color:var(--gold);
+}
+.step-chip.unlocked{
+  border-color:rgba(52,211,153,.55);
+  background:rgba(52,211,153,.12);
+  color:var(--mint);
+}
+.voice-banner{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  padding:14px 18px;
+  border-radius:20px;
+  border:1px solid rgba(203,186,255,.32);
+  background:rgba(200,184,255,.06);
+  margin-bottom:20px;
+  transition:transform .25s ease,border-color .25s ease;
+}
+.voice-banner.bump{
+  transform:scale(1.01);
+  border-color:rgba(246,223,168,.65);
+}
+.voice-avatar{
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  border:1px solid rgba(246,223,168,.55);
+  background:rgba(255,255,255,.06);
+  display:grid;
+  place-items:center;
+  font-size:20px;
+  flex-shrink:0;
+}
+.voice-tag{
+  font-family:'Plus Jakarta Sans',Arial,sans-serif;
+  font-size:10px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  color:var(--gold);
+  margin-bottom:3px;
+}
+.voice-text{
+  margin:0;
+  font-family:'Plus Jakarta Sans',Arial,sans-serif;
+  font-size:13.5px;
+  color:var(--ink);
+  line-height:1.55;
+}
+@keyframes shakeHorizontal{
+  0%,100%{transform:translateX(0)}
+  20%{transform:translateX(-8px)}
+  40%{transform:translateX(8px)}
+  60%{transform:translateX(-5px)}
+  80%{transform:translateX(5px)}
+}
+.shake-anim{animation:shakeHorizontal .4s ease}
+.stage-heading{
+  text-align:center;
+  font-size:clamp(26px,4.5vw,38px);
+  font-weight:400;
+  margin:10px 0 8px;
+}
+.stage-desc{
+  text-align:center;
+  color:var(--muted);
+  font-family:'Plus Jakarta Sans',Arial,sans-serif;
+  font-size:13.5px;
+  line-height:1.7;
+  max-width:540px;
+  margin:0 auto 18px;
+}
+.hint-box{
+  max-width:500px;
+  margin:0 auto 22px;
+  padding:12px 16px;
+  border-radius:16px;
+  border:1px dashed rgba(246,223,168,.45);
+  background:rgba(246,223,168,.06);
+  color:var(--gold);
+  font-family:'Plus Jakarta Sans',Arial,sans-serif;
+  font-size:12.5px;
+  text-align:center;
+}
+.status-feedback{
+  min-height:26px;
+  margin-top:14px;
+  text-align:center;
+  font-family:'Plus Jakarta Sans',Arial,sans-serif;
+  font-size:13px;
+}
+.status-feedback.error{color:var(--pink)}
+.status-feedback.success{color:var(--mint)}
+
+.keypad-wrapper{max-width:320px;margin:0 auto}
+.pin-display{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:10px;
+  margin-bottom:16px;
+}
+.pin-slot{
+  height:54px;
+  border-radius:14px;
+  border:1px solid rgba(203,186,255,.35);
+  background:rgba(8,11,24,.65);
+  display:grid;
+  place-items:center;
+  font-family:'Plus Jakarta Sans',Arial,sans-serif;
+  font-size:20px;
+  color:var(--gold);
+}
+.pin-slot.filled{border-color:var(--pink)}
+.keypad-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+}
+.key-btn{
+  height:54px;
+  border-radius:14px;
+  border:1px solid rgba(203,186,255,.28);
+  background:rgba(255,255,255,.05);
+  color:var(--ink);
+  font-family:'Plus Jakarta Sans',Arial,sans-serif;
+  font-size:16px;
+  cursor:pointer;
+  transition:all .16s ease;
+}
+.key-btn:hover{
+  background:rgba(203,186,255,.16);
+  border-color:rgba(203,186,255,.75);
+}
+.key-btn.action-clear{font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:var(--pink)}
+.key-btn.action-submit{
+  font-size:11px;
+  letter-spacing:1.2px;
+  text-transform:uppercase;
+  background:linear-gradient(135deg,#d3c6ff,#b7a4fa);
+  color:#141126;
+  border-color:rgba(203,186,255,.65);
+}
+
+.switches-grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:12px;
+  max-width:640px;
+  margin:0 auto;
+}
+@media(min-width:600px){
+  .switches-grid{grid-template-columns:repeat(2,1fr)}
+}
+.switch-card{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:15px 16px;
+  border-radius:18px;
+  border:1px solid rgba(203,186,255,.26);
+  background:rgba(255,255,255,.04);
+  color:var(--ink);
+  text-align:left;
+  cursor:pointer;
+  transition:all .2s ease;
+}
+.switch-card:hover{
+  border-color:rgba(203,186,255,.7);
+  background:rgba(203,186,255,.11);
+  transform:translateY(-2px);
+}
+.switch-card.tripped{
+  border-color:rgba(255,107,139,.6);
+  background:rgba(255,107,139,.1);
+}
+.switch-label{
+  display:block;
+  font-family:'Plus Jakarta Sans',Arial,sans-serif;
+  font-size:13px;
+  font-weight:500;
+}
+.switch-sub{
+  display:block;
+  font-family:'Plus Jakarta Sans',Arial,sans-serif;
+  font-size:11.5px;
+  color:var(--muted);
+  margin-top:3px;
+}
+.toggle-pill{
+  padding:5px 10px;
+  border-radius:999px;
+  font-family:'Plus Jakarta Sans',Arial,sans-serif;
+  font-size:10px;
+  letter-spacing:1.2px;
+  text-transform:uppercase;
+  background:rgba(255,255,255,.08);
+  color:var(--gold);
+  flex-shrink:0;
+}
+
+.bubble-hud{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  padding:10px 16px;
+  border-radius:999px;
+  border:1px solid var(--border);
+  background:rgba(255,255,255,.04);
+  font-family:'Plus Jakarta Sans',Arial,sans-serif;
+  font-size:12px;
+  margin-bottom:12px;
+}
+.progress-track{
+  width:100%;
+  height:8px;
+  border-radius:999px;
+  background:rgba(255,255,255,.08);
+  overflow:hidden;
+  margin-bottom:16px;
+}
+.progress-fill{
+  height:100%;
+  width:0%;
+  border-radius:999px;
+  background:linear-gradient(90deg,var(--pink),var(--lav),var(--gold));
+  transition:width .25s ease;
+}
+.bubble-arena{
+  position:relative;
+  width:100%;
+  min-height:340px;
+  height:52vh;
+  max-height:420px;
+  border-radius:20px;
+  border:1px solid rgba(203,186,255,.25);
+  background:rgba(8,11,24,.65);
+  overflow:hidden;
+}
+.thought-bubble{
+  position:absolute;
+  transform:translate(-50%,-50%);
+  padding:10px 16px;
+  border-radius:999px;
+  border:1px solid rgba(246,223,168,.55);
+  background:rgba(203,186,255,.18);
+  color:var(--ink);
+  font-family:'Plus Jakarta Sans',Arial,sans-serif;
+  font-size:12px;
+  white-space:nowrap;
+  cursor:pointer;
+  transition:transform .16s ease,opacity .2s ease;
+}
+.thought-bubble:hover{
+  background:rgba(246,223,168,.24);
+  transform:translate(-50%,-50%) scale(1.06);
+}
+.thought-bubble.popping{
+  opacity:0;
+  transform:translate(-50%,-50%) scale(1.35);
+  pointer-events:none;
+}
+
+.door-stage,.celebration-card{text-align:center}
+.vault-door-visual{
+  max-width:320px;
+  margin:0 auto 22px;
+  padding:24px;
+  border-radius:20px;
+  border:1px solid rgba(246,223,168,.45);
+  background:rgba(255,255,255,.04);
+}
+.door-icon{
+  font-size:48px;
+  display:block;
+  margin-bottom:8px;
+  transition:transform .3s ease;
+}
+.vault-door-visual.slammed .door-icon{transform:scale(1.18) rotate(-6deg)}
+.button,.secondary-btn{
+  border:1px solid rgba(203,186,255,.65);
+  background:linear-gradient(135deg,#d3c6ff,#b7a4fa);
+  color:#141126;
+  padding:13px 26px;
+  border-radius:999px;
+  font-family:'Plus Jakarta Sans',Arial,sans-serif;
+  font-size:11.5px;
+  font-weight:500;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  cursor:pointer;
+  text-decoration:none;
+  display:inline-block;
+  box-shadow:0 8px 26px rgba(183,164,250,.22);
+  transition:transform .2s ease,box-shadow .2s ease,filter .2s ease;
+}
+.button:hover,.secondary-btn:hover{
+  transform:translateY(-2px);
+  box-shadow:0 12px 32px rgba(183,164,250,.34);
+  filter:brightness(1.04);
+}
+.secondary-btn{
+  background:rgba(255,255,255,.06);
+  color:var(--ink);
+  border-color:rgba(203,186,255,.35);
+  box-shadow:none;
+}
+.celebration-title{
+  font-size:clamp(30px,5.5vw,48px);
+  font-weight:400;
+  color:var(--gold);
+  margin:12px 0 14px;
+}
+.celebration-copy{
+  max-width:540px;
+  margin:0 auto 24px;
+  color:var(--muted);
+  font-family:'Plus Jakarta Sans',Arial,sans-serif;
+  font-size:14px;
+  line-height:1.75;
+}
+.action-row{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:12px;
+}
+.confetti-layer{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  overflow:hidden;
+  z-index:20;
+}
+.confetti-piece{
+  position:absolute;
+  top:-20px;
+  width:10px;
+  height:16px;
+  border-radius:3px;
+  animation:confettiFall linear forwards;
+}
+@keyframes confettiFall{
+  0%{transform:translateY(-20px) rotate(0deg);opacity:1}
+  100%{transform:translateY(105vh) rotate(720deg);opacity:0}
+}
+</style>
+</head>
+<body>
+<div id="stars"></div>
+<div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
+
+<main class="app-shell">
+  <nav class="top-bar" aria-label="Escape room navigation">
+    <a href="./index.html" class="back-link">← Main page</a>
+    <div class="utility-controls">
+      <button type="button" class="pill-btn" id="soundToggleBtn" aria-pressed="false">
+        <span id="soundIcon">🔊</span>
+        <span id="soundLabel">Sound: ON</span>
+      </button>
+      <button type="button" class="pill-btn" id="resetRoomBtn">↺ Restart Room</button>
+    </div>
+  </nav>
+
+  <header class="room-header">
+    <div class="kicker">this is how you are going to overcome your overthinking aimuu</div>
+    <h1>escape the <em>overthinking room</em></h1>
+    <p class="room-subtitle">
+      bahut overthinking horaaa?? try this out januu!!!!!!!
+    </p>
+    <div class="lock-stepper" id="lockStepper">
+      <div class="step-chip active" data-step="1">1. Keypad</div>
+      <div class="step-chip" data-step="2">2. Switches</div>
+      <div class="step-chip" data-step="3">3. Bubbles</div>
+      <div class="step-chip" data-step="4">4. Door Slam</div>
+    </div>
+  </header>
+
+  <section class="voice-banner" id="voiceBanner" aria-live="polite">
+    <div class="voice-avatar" aria-hidden="true">😏</div>
+    <div>
+      <div class="voice-tag">Live Tease Feed</div>
+      <p class="voice-text" id="voiceText">
+        hehheehe welcome to the overthinking room dumbbo, let's see if you even make it past lock 1!
+      </p>
+    </div>
+  </section>
+
+  <section class="stage-card" id="stageContainer" aria-live="polite"></section>
+</main>
+
+<script>
+const starHolder=document.getElementById('stars');
+for(let i=0;i<115;i++){
+  const s=document.createElement('i');
+  const size=(1.5+Math.random()*2).toFixed(1);
+  s.className='star';
+  s.style.width=size+'px';
+  s.style.height=size+'px';
+  s.style.left=(Math.random()*100)+'%';
+  s.style.top=(Math.random()*100)+'%';
+  s.style.setProperty('--d',(2.5+Math.random()*4)+'s');
+  s.style.animationDelay=(Math.random()*4)+'s';
+  starHolder.appendChild(s);
+}
+
+const state = {
+  currentLock: 1,
+  pin: '',
+  wrongPinCount: 0,
+  wrongSwitchCount: 0,
+  trippedSwitches: new Set(),
+  poppedCount: 0,
+  targetPops: 8,
+  soundEnabled: true,
+  bubbleIntervalId: null
+};
+
+const SoundFX = (() => {
+  let ctx = null;
+  function ensureContext() {
+    if (!state.soundEnabled) return null;
+    try {
+      if (!ctx) {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (AudioCtx) ctx = new AudioCtx();
+      }
+      if (ctx && ctx.state === 'suspended') {
+        ctx.resume().catch(() => {});
+      }
+      return ctx;
+    } catch (err) {
+      return null;
+    }
+  }
+  function playTone(freq, duration = 0.14, type = 'sine', gainPeak = 0.12, slideTo = null) {
+    const audioCtx = ensureContext();
+    if (!audioCtx) return;
+    try {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      if (slideTo) {
+        osc.frequency.exponentialRampToValueAtTime(slideTo, audioCtx.currentTime + duration);
+      }
+      gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(gainPeak, audioCtx.currentTime + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0008, audioCtx.currentTime + duration);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + duration + 0.02);
+    } catch (err) {}
+  }
+  return {
+    tap: () => playTone(520, 0.07, 'triangle', 0.08),
+    wrong: () => playTone(190, 0.24, 'sawtooth', 0.11, 115),
+    pop: () => playTone(420 + Math.random() * 260, 0.09, 'sine', 0.11, 780),
+    unlock: () => {
+      playTone(523.25, 0.12, 'triangle', 0.12);
+      setTimeout(() => playTone(659.25, 0.12, 'triangle', 0.12), 100);
+      setTimeout(() => playTone(783.99, 0.22, 'triangle', 0.14), 200);
+    },
+    slam: () => {
+      playTone(150, 0.35, 'sawtooth', 0.18, 48);
+      setTimeout(() => playTone(587.33, 0.14, 'triangle', 0.12), 120);
+      setTimeout(() => playTone(880, 0.3, 'triangle', 0.14), 230);
+    }
+  };
+})();
+
+function setTeaseVoice(message, avatar = '😏') {
+  const voiceTextEl = document.getElementById('voiceText');
+  const bannerEl = document.getElementById('voiceBanner');
+  const avatarEl = bannerEl.querySelector('.voice-avatar');
+  voiceTextEl.textContent = message;
+  avatarEl.textContent = avatar;
+  bannerEl.classList.remove('bump');
+  void bannerEl.offsetWidth;
+  bannerEl.classList.add('bump');
+}
+
+function updateStepper() {
+  document.querySelectorAll('.step-chip').forEach((chip) => {
+    const stepNum = Number(chip.dataset.step);
+    chip.classList.remove('active', 'unlocked');
+    if (state.currentLock > 5 || stepNum < state.currentLock) {
+      chip.classList.add('unlocked');
+    } else if (stepNum === state.currentLock) {
+      chip.classList.add('active');
+    }
+  });
+}
+
+function clearBubbleSpawner() {
+  if (state.bubbleIntervalId) {
+    clearInterval(state.bubbleIntervalId);
+    state.bubbleIntervalId = null;
+  }
+}
+
+const WRONG_PIN_LINES = [
+  "aww meraa baccha wrong code, try again dumbbo!",
+  "hehheehe nope! even your braincells are buffering on that one moti.",
+  "close... actually no, not even close hehheehe. think about a year that matters!",
+  "aww meraa baccha stop guessing random numbers and actually think for 3 seconds!"
+];
+
+function renderLock1() {
+  clearBubbleSpawner();
+  const container = document.getElementById('stageContainer');
+  container.innerHTML = `
+    <div class="kicker">Lock 1 of 4 • Number Pad</div>
+    <h2 class="stage-heading">Crack the 4-Digit Vault Code</h2>
+    <p class="stage-desc">try a  4-digit code to unlatch the first lock on this overthinking door.</p>
+    <div class="hint-box">💡 <strong>Hint:</strong> cutuu meraa think about a year that matters to you — rani sarkar don't overcomplicate it!</div>
+
+    <div class="keypad-wrapper" id="keypadWrapper">
+      <div class="pin-display" id="pinDisplay" aria-label="Entered code digits">
+        <div class="pin-slot">•</div>
+        <div class="pin-slot">•</div>
+        <div class="pin-slot">•</div>
+        <div class="pin-slot">•</div>
+      </div>
+
+      <div class="keypad-grid" role="group" aria-label="Keypad digits">
+        ${[1, 2, 3, 4, 5, 6, 7, 8, 9]
+          .map((d) => `<button type="button" class="key-btn" data-digit="${d}">${d}</button>`)
+          .join('')}
+        <button type="button" class="key-btn action-clear" id="clearPinBtn">Clear</button>
+        <button type="button" class="key-btn" data-digit="0">0</button>
+        <button type="button" class="key-btn action-submit" id="submitPinBtn">Unlock</button>
+      </div>
+
+      <div class="status-feedback" id="lock1Feedback"></div>
+    </div>
+  `;
+
+  updatePinSlots();
+  bindLock1Events();
+}
+
+function updatePinSlots() {
+  document.querySelectorAll('#pinDisplay .pin-slot').forEach((slot, idx) => {
+    if (idx < state.pin.length) {
+      slot.textContent = state.pin[idx];
+      slot.classList.add('filled');
+    } else {
+      slot.textContent = '•';
+      slot.classList.remove('filled');
+    }
+  });
+}
+
+function handlePinSubmit() {
+  const feedback = document.getElementById('lock1Feedback');
+  const wrapper = document.getElementById('keypadWrapper');
+
+  if (state.pin.length < 4) {
+    SoundFX.wrong();
+    feedback.className = 'status-feedback error';
+    feedback.textContent = 'Enter all 4 digits first, dumbbo!';
+    setTeaseVoice('hehheehe you need 4 digits to open a 4-digit lock, moti!', '🙄');
+    return;
+  }
+
+  if (state.pin === '2010') {
+    SoundFX.unlock();
+    feedback.className = 'status-feedback success';
+    feedback.textContent = 'Lock 1 unlocked! Moving to the chaos switches...';
+    setTeaseVoice('ohhh look at you getting 2010 right! okay smarty moti, onto lock 2!', '🥳');
+    state.pin = '';
+    setTimeout(() => {
+      state.currentLock = 2;
+      updateStepper();
+      renderLock2();
+    }, 750);
+  } else {
+    SoundFX.wrong();
+    const msg = WRONG_PIN_LINES[state.wrongPinCount % WRONG_PIN_LINES.length];
+    state.wrongPinCount += 1;
+    feedback.className = 'status-feedback error';
+    feedback.textContent = msg;
+    setTeaseVoice(msg, '😜');
+
+    wrapper.classList.remove('shake-anim');
+    void wrapper.offsetWidth;
+    wrapper.classList.add('shake-anim');
+
+    state.pin = '';
+    updatePinSlots();
+  }
+}
+
+function bindLock1Events() {
+  document.querySelectorAll('.key-btn[data-digit]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (state.pin.length >= 4) return;
+      SoundFX.tap();
+      state.pin += btn.dataset.digit;
+      updatePinSlots();
+      document.getElementById('lock1Feedback').textContent = '';
+      if (state.pin.length === 4) {
+        setTimeout(handlePinSubmit, 180);
+      }
+    });
+  });
+
+  document.getElementById('clearPinBtn').addEventListener('click', () => {
+    SoundFX.tap();
+    state.pin = '';
+    updatePinSlots();
+    document.getElementById('lock1Feedback').textContent = '';
+    setTeaseVoice('aww meraa baccha wiped it clean, try 4 numbers again!', '😉');
+  });
+
+  document.getElementById('submitPinBtn').addEventListener('click', handlePinSubmit);
+}
+
+const LOCK2_SWITCHES = [
+  {
+    id: 'sleep-18h',
+    label: 'Sleep for 18 insane hours😭',
+    sub: 'Hibernation mode activated immediately',
+    isReal: false,
+    tease: "hehheehe caught you clicking the 18-hour sleep switch, moti! you're still trapped in here!"
+  },
+  {
+    id: 'random-drama',
+    label: 'start a random arguement out of nowhere and make yourself more angry',
+    sub: 'Zero warning, maximum theatrical gasps',
+    isReal: false,
+    tease: 'aww meraa baccha pressed random drama out of pure habit! not the real switch dumbbo!'
+  },
+  {
+    id: 'vanish-k',
+    label: 'Vanish Mid-Chat With Just "ok"',
+    sub: 'Disappear for 6 hours after two letters',
+    isReal: false,
+    tease: 'hehheehe imagine clicking "ok" and disappearing—nice try moti, pick the real one!'
+  },
+  {
+    id: 'overthink-2am',
+    label: 'Overthink Everything at 2:00 AM',
+    sub: 'Replay 47 imaginary conversations',
+    isReal: false,
+    tease: 'aww meraa gudiyaaa why did you pick 2 AM overthinking?! that keeps the lock shut!'
+  },
+  {
+    id: 'real-release',
+    label: 'Emergency Brain-Reset Latch',
+    sub: 'umm umm ummm',
+    isReal: true,
+    tease: 'okay fine yawr you found the real switch!! kamini you got lucky(smart asf) guess moti—onto lock 3!'
+  }
+];
+
+function renderLock2() {
+  clearBubbleSpawner();
+  const container = document.getElementById('stageContainer');
+  container.innerHTML = `
+    <div class="kicker">Lock 2 of 4 • Switch Panel</div>
+    <h2 class="stage-heading">Find the One Real Switch</h2>
+    <p class="stage-desc">Four of these switches are pure overthinking traps. One of them actually opens Lock 2.</p>
+
+    <div class="switches-grid" id="switchesGrid">
+      ${LOCK2_SWITCHES.map((sw) => {
+        const isTripped = state.trippedSwitches.has(sw.id);
+        return `
+          <button
+            type="button"
+            class="switch-card ${isTripped ? 'tripped' : ''}"
+            data-switch-id="${sw.id}"
+          >
+            <div>
+              <span class="switch-label">${sw.label}</span>
+              <span class="switch-sub">${sw.sub}</span>
+            </div>
+            <span class="toggle-pill">${isTripped ? 'TRAP' : 'FLIP'}</span>
+          </button>
+        `;
+      }).join('')}
+    </div>
+
+    <div class="status-feedback" id="lock2Feedback"></div>
+  `;
+
+  bindLock2Events();
+}
+
+function bindLock2Events() {
+  const feedback = document.getElementById('lock2Feedback');
+  const grid = document.getElementById('switchesGrid');
+
+  document.querySelectorAll('.switch-card').forEach((card) => {
+    card.addEventListener('click', () => {
+      const sw = LOCK2_SWITCHES.find((item) => item.id === card.dataset.switchId);
+      if (!sw) return;
+
+      if (sw.isReal) {
+        SoundFX.unlock();
+        card.querySelector('.toggle-pill').textContent = 'OPEN!';
+        card.style.borderColor = '#34d399';
+        feedback.className = 'status-feedback success';
+        feedback.textContent = 'Click! Lock 2 popped open!';
+        setTeaseVoice(sw.tease, '😎');
+
+        setTimeout(() => {
+          state.currentLock = 3;
+          updateStepper();
+          renderLock3();
+        }, 850);
+      } else {
+        SoundFX.wrong();
+        state.wrongSwitchCount += 1;
+        state.trippedSwitches.add(sw.id);
+        card.classList.add('tripped');
+        card.querySelector('.toggle-pill').textContent = 'TRAP';
+        feedback.className = 'status-feedback error';
+        feedback.textContent = sw.tease;
+        setTeaseVoice(sw.tease, '😂');
+
+        grid.classList.remove('shake-anim');
+        void grid.offsetWidth;
+        grid.classList.add('shake-anim');
+      }
+    });
+  });
+}
+
+const THOUGHT_LINES = [
+  'did i sound dumb?',
+  'what if i overdid it?',
+  'why am i awake rn?',
+  'why is mamma scoldind for a mistake i didnt do?',
+  'what if i said something weird?',
+  'am i giving him enough time?',
+  'what if he gets angry?',
+  'what if the door stays locked?'
+];
+
+const BUBBLE_CHEERS = [
+  'aww meraa cutuuu popping every single one!!',
+  'yayyyy pop goes another overthinking cloud, keep going meri rasmalai!',
+  'look at dumbbo swatting away those random thoughts like a pro!',
+  'aww meraa chaand almost clear—keep tapping those bubbles!'
+];
+
+function renderLock3() {
+  clearBubbleSpawner();
+  state.poppedCount = 0;
+
+  const container = document.getElementById('stageContainer');
+  container.innerHTML = `
+    <div class="kicker">Lock 3 of 4 • Thought Fog</div>
+    <h2 class="stage-heading">Pop the Floating Thought Bubbles</h2>
+    <p class="stage-desc">Tap or click the drifting overthinking bubbles to clear the room fog (${state.targetPops} pops needed).</p>
+
+    <div class="bubble-hud">
+      <span>Popped: <strong id="popCountLabel">0</strong> / <strong>${state.targetPops}</strong></span>
+      <span>Keep popping, dumbbo!</span>
+    </div>
+
+    <div class="progress-track" aria-hidden="true">
+      <div class="progress-fill" id="bubbleProgressFill"></div>
+    </div>
+
+    <div class="bubble-arena" id="bubbleArena" aria-label="Floating thought bubbles area"></div>
+    <div class="status-feedback" id="lock3Feedback"></div>
+  `;
+
+  setTeaseVoice('aww meraa baccha popping every single one! tap those floating thoughts away!', '🫧');
+  spawnThoughtBubble();
+  spawnThoughtBubble();
+  spawnThoughtBubble();
+
+  state.bubbleIntervalId = setInterval(() => {
+    if (state.currentLock !== 3) return;
+    const arena = document.getElementById('bubbleArena');
+    if (!arena) return;
+    const activeBubbles = arena.querySelectorAll('.thought-bubble:not(.popping)').length;
+    if (activeBubbles < 5) {
+      spawnThoughtBubble();
+    }
+  }, 950);
+}
+
+function spawnThoughtBubble() {
+  const arena = document.getElementById('bubbleArena');
+  if (!arena || state.currentLock !== 3) return;
+
+  const bubble = document.createElement('button');
+  bubble.type = 'button';
+  bubble.className = 'thought-bubble';
+  const phrase = THOUGHT_LINES[Math.floor(Math.random() * THOUGHT_LINES.length)];
+  bubble.textContent = phrase;
+
+  const leftPct = 18 + Math.random() * 64;
+  const topPct = 16 + Math.random() * 68;
+  bubble.style.left = `${leftPct}%`;
+  bubble.style.top = `${topPct}%`;
+
+  const driftX = (Math.random() - 0.5) * 28;
+  const driftY = (Math.random() - 0.5) * 24;
+  const animDuration = 2600 + Math.random() * 1400;
+
+  const anim = bubble.animate(
+    [
+      { transform: 'translate(-50%, -50%) translate(0px, 0px)' },
+      { transform: `translate(-50%, -50%) translate(${driftX}px, ${driftY}px)` },
+      { transform: 'translate(-50%, -50%) translate(0px, 0px)' }
+    ],
+    {
+      duration: animDuration,
+      iterations: Infinity,
+      easing: 'ease-in-out'
+    }
+  );
+
+  bubble.addEventListener('click', () => {
+    if (bubble.classList.contains('popping') || state.currentLock !== 3) return;
+    SoundFX.pop();
+    bubble.classList.add('popping');
+    anim.cancel();
+
+    state.poppedCount += 1;
+    const countEl = document.getElementById('popCountLabel');
+    const fillEl = document.getElementById('bubbleProgressFill');
+    const feedbackEl = document.getElementById('lock3Feedback');
+
+    if (countEl) countEl.textContent = String(Math.min(state.poppedCount, state.targetPops));
+    const pct = Math.min(100, (state.poppedCount / state.targetPops) * 100);
+    if (fillEl) fillEl.style.width = `${pct}%`;
+
+    setTimeout(() => bubble.remove(), 180);
+
+    if (state.poppedCount < state.targetPops) {
+      const cheer = BUBBLE_CHEERS[state.poppedCount % BUBBLE_CHEERS.length];
+      setTeaseVoice(cheer, '✨');
+      if (feedbackEl) {
+        feedbackEl.className = 'status-feedback success';
+        feedbackEl.textContent = `Popped "${phrase}"!`;
+      }
+      spawnThoughtBubble();
+    } else {
+      clearBubbleSpawner();
+      setTeaseVoice('aww meraa baccha cleared the whole room!! one final door slam left moti!', '🔥');
+      if (feedbackEl) {
+        feedbackEl.className = 'status-feedback success';
+        feedbackEl.textContent = 'Room fog cleared! Heading to the final door slam...';
+      }
+      setTimeout(() => {
+        state.currentLock = 4;
+        updateStepper();
+        renderLock4();
+      }, 750);
+    }
+  });
+
+  arena.appendChild(bubble);
+}
+
+function renderLock4() {
+  clearBubbleSpawner();
+  const container = document.getElementById('stageContainer');
+  container.innerHTML = `
+    <div class="kicker">Lock 4 of 4 • Final Exit</div>
+    <h2 class="stage-heading">Slam the Exit Door Wide Open JOR SEEE!!!!!!</h2>
+    <p class="stage-desc">All three locks are down meri chandani. Give the final heavy latch one big slam januuuu to break free! from this overthinking</p>
+
+    <div class="door-stage">
+      <div class="vault-door-visual" id="vaultDoorVisual">
+        <span class="door-icon" id="doorIcon">🚪</span>
+        <div style="font-family:'Plus Jakarta Sans',Arial,sans-serif;font-weight:600;font-size:13px;letter-spacing:1px;text-transform:uppercase;">EXIT DOOR: READY TO GET SLAMMED BY THE MOST BEAUTIFUL GIRL EVER</div>
+        <div style="color:var(--muted);font-family:'Plus Jakarta Sans',Arial,sans-serif;font-size:12px;margin-top:6px;">
+          hehheehe don't be shy now, kick it open!
+        </div>
+      </div>
+
+      <button type="button" class="button" id="slamDoorBtn">💥 Slam door open</button>
+      <div class="status-feedback" id="lock4Feedback"></div>
+    </div>
+  `;
+
+  setTeaseVoice('hehheehe you actually made it to the final door dumbbo! slam it open!', '🤩');
+
+  document.getElementById('slamDoorBtn').addEventListener('click', () => {
+    SoundFX.slam();
+    const doorBox = document.getElementById('vaultDoorVisual');
+    const doorIcon = document.getElementById('doorIcon');
+    if (doorBox) doorBox.classList.add('slammed');
+    if (doorIcon) doorIcon.textContent = '🎉';
+
+    setTeaseVoice('BOOM!! door kicked wide open! happy birthday meraa baccha!!', '🎂');
+
+    setTimeout(() => {
+      state.currentLock = 5;
+      updateStepper();
+      renderCelebration();
+    }, 620);
+  });
+}
+
+function launchConfetti() {
+  const layer = document.getElementById('confettiLayer');
+  if (!layer) return;
+  layer.innerHTML = '';
+
+  const colors = ['#f6dfa8', '#f3c2d8', '#cbbaff', '#34d399', '#ff6b8b'];
+  for (let i = 0; i < 65; i += 1) {
+    const piece = document.createElement('div');
+    piece.className = 'confetti-piece';
+    piece.style.left = `${Math.random() * 100}%`;
+    piece.style.backgroundColor = colors[i % colors.length];
+    piece.style.animationDuration = `${2.2 + Math.random() * 2.3}s`;
+    piece.style.animationDelay = `${Math.random() * 0.7}s`;
+    const size = 8 + Math.random() * 8;
+    piece.style.width = `${size}px`;
+    piece.style.height = `${size * 1.4}px`;
+    layer.appendChild(piece);
+  }
+
+  setTimeout(() => {
+    layer.innerHTML = '';
+  }, 5200);
+}
+
+function renderCelebration() {
+  clearBubbleSpawner();
+  document.body.classList.add('celebration-mode');
+  launchConfetti();
+
+  const container = document.getElementById('stageContainer');
+  container.innerHTML = `
+    <div class="celebration-card">
+      <div class="kicker">🎈 Escaped & Unlocked 🎈</div>
+      <h2 class="celebration-title">you escaped!! hehheehe happy birthday meraa baccha!</h2>
+      <p class="celebration-copy">
+        Look at you, moti—cracked <strong>2010</strong>, dodged the chaos switches, popped those overthinking bubbles,
+        and slammed the door right open. Now go enjoy your birthday, dumbbo, you earned it!
+      </p>
+
+      <div class="action-row">
+        <a href="./index.html" class="button">← Back to main page</a>
+        <button type="button" class="secondary-btn" id="playAgainBtn">Play room again</button>
+      </div>
+    </div>
+  `;
+
+  document.getElementById('playAgainBtn').addEventListener('click', resetEntireRoom);
+}
+
+function resetEntireRoom() {
+  clearBubbleSpawner();
+  document.body.classList.remove('celebration-mode');
+  state.currentLock = 1;
+  state.pin = '';
+  state.wrongPinCount = 0;
+  state.wrongSwitchCount = 0;
+  state.trippedSwitches.clear();
+  state.poppedCount = 0;
+
+  updateStepper();
+  setTeaseVoice('hehheehe back for round two dumbbo? let us see if you beat lock 1 again!', '😏');
+  renderLock1();
+}
+
+document.getElementById('resetRoomBtn').addEventListener('click', resetEntireRoom);
+
+document.getElementById('soundToggleBtn').addEventListener('click', () => {
+  state.soundEnabled = !state.soundEnabled;
+  const iconEl = document.getElementById('soundIcon');
+  const labelEl = document.getElementById('soundLabel');
+  const btnEl = document.getElementById('soundToggleBtn');
+
+  if (state.soundEnabled) {
+    iconEl.textContent = '🔊';
+    labelEl.textContent = 'Sound: ON';
+    btnEl.setAttribute('aria-pressed', 'false');
+    SoundFX.tap();
+  } else {
+    iconEl.textContent = '🔇';
+    labelEl.textContent = 'Sound: OFF';
+    btnEl.setAttribute('aria-pressed', 'true');
+  }
+});
+
+window.addEventListener('DOMContentLoaded', () => {
+  updateStepper();
+  renderLock1();
+});
+</script>
+</body>
+</html>

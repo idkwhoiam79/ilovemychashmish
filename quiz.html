@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080b18">
+<title>lets see how smart my birthday girl is</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Sans+Devanagari:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#080b18;
+  --surface:rgba(255,255,255,.045);
+  --border:rgba(255,255,255,.13);
+  --ink:#f6ede3;
+  --muted:#c4bfd6;
+  --lav:#cbbaff;
+  --pink:#f3c2d8;
+  --gold:#f6dfa8;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  min-height:100svh;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'Cormorant Garamond','Noto Sans Devanagari',Georgia,serif;
+  overflow-x:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:32px 20px 56px;
+  -webkit-font-smoothing:antialiased;
+}
+#stars{
+  position:fixed;
+  inset:0;
+  z-index:-2;
+  pointer-events:none;
+  background:
+    radial-gradient(circle at 50% 10%,rgba(126,108,214,.24),transparent 46%),
+    radial-gradient(ellipse at 50% 0%,#1d2142,#0b1022 58%,#070a14 100%);
+}
+.star{
+  position:absolute;
+  border-radius:50%;
+  background:#fff;
+  animation:twinkle var(--d,3.5s) ease-in-out infinite alternate;
+}
+@keyframes twinkle{
+  from{opacity:.2;transform:scale(.75)}
+  to{opacity:.9;transform:scale(1.15)}
+}
+.quiz-shell{
+  width:100%;
+  max-width:660px;
+  text-align:center;
+  border:1px solid var(--border);
+  background:linear-gradient(160deg,var(--surface),rgba(200,184,255,.06));
+  border-radius:26px;
+  padding:38px 26px 36px;
+  box-shadow:0 24px 64px rgba(0,0,0,.42);
+}
+.top-bar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  margin-bottom:18px;
+  font-family:'Plus Jakarta Sans',Arial,sans-serif;
+  font-size:11px;
+  letter-spacing:1.4px;
+  text-transform:uppercase;
+}
+.back-link{
+  color:var(--muted);
+  text-decoration:none;
+}
+.back-link:hover{color:var(--gold)}
+.q-counter{
+  color:var(--pink);
+}
+h1{
+  font-size:clamp(26px,4.5vw,40px);
+  font-weight:400;
+  line-height:1.2;
+  margin:0 0 24px;
+  color:var(--gold);
+}
+.question-box{
+  font-size:clamp(22px,3.6vw,30px);
+  line-height:1.45;
+  color:var(--ink);
+  margin:0 0 24px;
+  animation:fadeSlide .3s ease;
+}
+@keyframes fadeSlide{
+  from{opacity:0;transform:translateY(6px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.options-wrap{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:12px;
+  min-height:190px;
+  justify-content:center;
+}
+.opt-btn{
+  border:1px solid rgba(203,186,255,.45);
+  background:rgba(255,255,255,.05);
+  color:var(--ink);
+  padding:13px 24px;
+  border-radius:999px;
+  font-family:'Plus Jakarta Sans',Arial,sans-serif;
+  font-size:13px;
+  letter-spacing:.7px;
+  cursor:pointer;
+  min-width:220px;
+  max-width:100%;
+  transition:transform .22s ease,opacity .25s ease,background .2s ease,box-shadow .25s ease,border-color .25s ease;
+}
+.opt-btn:hover{
+  background:rgba(203,186,255,.16);
+  border-color:rgba(203,186,255,.8);
+  transform:translateY(-2px);
+}
+.opt-btn.vanish{
+  opacity:0;
+  transform:scale(.82);
+  pointer-events:none;
+  height:0;
+  padding:0;
+  margin:0;
+  border:0;
+  overflow:hidden;
+}
+.opt-btn.winner-solo{
+  background:linear-gradient(135deg,#f6dfa8,#e8c4ff);
+  color:#141126;
+  border-color:#fffbe6;
+  font-weight:500;
+  box-shadow:0 0 28px rgba(246,223,168,.65),0 0 56px rgba(203,186,255,.45);
+  transform-origin:center center;
+}
+.opt-btn.blink-pulse{
+  opacity:.35;
+}
+.footer-actions{
+  margin-top:26px;
+  display:flex;
+  justify-content:center;
+  gap:12px;
+  flex-wrap:wrap;
+  min-height:44px;
+}
+.action-btn{
+  border:1px solid rgba(203,186,255,.65);
+  background:linear-gradient(135deg,#d3c6ff,#b7a4fa);
+  color:#141126;
+  padding:12px 26px;
+  border-radius:999px;
+  font-family:'Plus Jakarta Sans',Arial,sans-serif;
+  font-size:11.5px;
+  font-weight:500;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  cursor:pointer;
+  text-decoration:none;
+  display:inline-block;
+  transition:transform .2s ease,filter .2s ease;
+}
+.action-btn:hover{
+  transform:translateY(-2px);
+  filter:brightness(1.04);
+}
+.action-btn.hidden{
+  display:none;
+}
+.finish-msg{
+  font-size:clamp(24px,4vw,34px);
+  color:var(--gold);
+  line-height:1.4;
+  margin:10px 0 18px;
+}
+</style>
+</head>
+<body>
+<div id="stars"></div>
+
+<main class="quiz-shell">
+  <div class="top-bar">
+    <a class="back-link" href="./index.html">← Main page</a>
+    <span class="q-counter" id="qCounter">Question 1 / 12</span>
+  </div>
+
+  <h1>lets see how smart my birthday girl is</h1>
+  <p class="question-box" id="questionText"></p>
+  <div class="options-wrap" id="optionsWrap"></div>
+
+  <div class="footer-actions">
+    <button type="button" class="action-btn hidden" id="nextBtn" onclick="nextQuestion()">next ✦</button>
+    <a class="action-btn hidden" id="homeBtn" href="./index.html">Back to main page</a>
+  </div>
+</main>
+
+<script>
+const holder=document.getElementById('stars');
+for(let i=0;i<110;i++){
+  const s=document.createElement('i');
+  const size=(1.5+Math.random()*2).toFixed(1);
+  s.className='star';
+  s.style.width=size+'px';
+  s.style.height=size+'px';
+  s.style.left=(Math.random()*100)+'%';
+  s.style.top=(Math.random()*100)+'%';
+  s.style.setProperty('--d',(2.5+Math.random()*4)+'s');
+  s.style.animationDelay=(Math.random()*4)+'s';
+  holder.appendChild(s);
+}
+
+const randomPool=[
+  "jogendra hijra",
+  "rolando",
+  "amayra",
+  "asmi",
+  "ayan",
+  "omar",
+  "coolboy",
+  "chhota chatri",
+  "googoogaga",
+  "junaid khan",
+  "choo choo",
+  "beast boy shub",
+  "astha"
+];
+
+const quizData=[
+  { q: "who is the strongest girl i have ever known?", ans: "meri aimuuu" },
+  { q: "who is going to keep being her no matter how hard the times are?", ans: "meraa cutuu babyy" },
+  { q: "whos my brave lil princess", ans: "meraa gulab jamun" },
+  { q: "who is going to ignore what others say and just focus on her padhai and herself?", ans: "merii raj kumari" },
+  { q: "who is never going to worry about anything and try to happy everyday no matter what?", ans: "meri rasmalai" },
+  { q: "who is going to work so so so so so hard and get extraordinary grades like herself in the boards?", ans: "mera kohinoor" },
+  { q: "who is that person who is strong and brave enough to handle every problem?", ans: "meri jana" },
+  { q: "Who stands strong and fearless in the face of every problem?", ans: "meri chandani" },
+  { q: "and now who is going to stop worrying abourt everything and just focus on padhai knowing her man is gonna support her no matter what?", ans: "meraaa januuu" },
+  { q: "who makes every ordinary day feel way brighter just by being around?", ans: "meri chulbuli" },
+  { q: "who is the sweetest soul in my whole universe?", ans: "meri janeman" },
+  { q: "who owns my heart completely without even trying?", ans: "meri rani" }
+];
+
+let currentIdx=0;
+let wrongRemovedCount=0;
+let growInterval=null;
+let blinkTimeout=null;
+let currentScale=1.06;
+let winnerPicked=false;
+
+function shuffle(arr){
+  const copy=arr.slice();
+  for(let i=copy.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [copy[i],copy[j]]=[copy[j],copy[i]];
+  }
+  return copy;
+}
+
+function clearEffects(){
+  clearInterval(growInterval);
+  clearTimeout(blinkTimeout);
+  growInterval=null;
+  blinkTimeout=null;
+}
+
+function startSoloEffects(btn){
+  clearEffects();
+  currentScale=1.08;
+  btn.classList.add("winner-solo");
+  btn.style.transform=`scale(${currentScale.toFixed(2)})`;
+
+  growInterval=setInterval(()=>{
+    if(currentScale < 1.55){
+      currentScale=Math.min(1.55, +(currentScale + 0.06).toFixed(2));
+      btn.style.transform=`scale(${currentScale.toFixed(2)})`;
+    }else{
+      clearInterval(growInterval);
+    }
+  }, 450);
+
+  function scheduleBlink(){
+    const delay=380 + Math.random()*950;
+    blinkTimeout=setTimeout(()=>{
+      if(!document.body.contains(btn)) return;
+      btn.classList.add("blink-pulse");
+      setTimeout(()=>{
+        btn.classList.remove("blink-pulse");
+        scheduleBlink();
+      }, 130);
+    }, delay);
+  }
+  scheduleBlink();
+}
+
+function renderQuestion(){
+  clearEffects();
+  wrongRemovedCount=0;
+  winnerPicked=false;
+
+  document.getElementById("nextBtn").classList.add("hidden");
+  document.getElementById("homeBtn").classList.add("hidden");
+
+  if(currentIdx >= quizData.length){
+    document.getElementById("qCounter").textContent=`Completed (${quizData.length} / ${quizData.length})`;
+    document.getElementById("questionText").textContent="You already knew the answer every single time.";
+    document.getElementById("optionsWrap").innerHTML=
+      '<p class="finish-msg">Happy birthday to my favorite person ever. Every single answer is always you. ✦</p>';
+    document.getElementById("homeBtn").classList.remove("hidden");
+    return;
+  }
+
+  const item=quizData[currentIdx];
+  document.getElementById("qCounter").textContent=`Question ${currentIdx+1} / ${quizData.length}`;
+
+  const qText=document.getElementById("questionText");
+  qText.style.animation="none";
+  void qText.offsetWidth;
+  qText.style.animation="fadeSlide .3s ease";
+  qText.textContent=item.q;
+
+  const distractors=shuffle(randomPool).slice(0,3);
+  const choices=shuffle([
+    { label: item.ans, isCorrect: true },
+    ...distractors.map(d => ({ label: d, isCorrect: false }))
+  ]);
+
+  const wrap=document.getElementById("optionsWrap");
+  wrap.innerHTML="";
+
+  choices.forEach(c=>{
+    const btn=document.createElement("button");
+    btn.type="button";
+    btn.className="opt-btn";
+    btn.textContent=c.label;
+    btn.onclick=()=>handleOptionClick(btn, c.isCorrect);
+    wrap.appendChild(btn);
+  });
+}
+
+function handleOptionClick(btn, isCorrect){
+  if(!isCorrect){
+    if(btn.classList.contains("vanish")) return;
+    btn.classList.add("vanish");
+    wrongRemovedCount++;
+
+    if(wrongRemovedCount >= 3){
+      const soloBtn=document.querySelector(".opt-btn:not(.vanish)");
+      if(soloBtn){
+        startSoloEffects(soloBtn);
+        document.getElementById("nextBtn").classList.remove("hidden");
+      }
+    }
+    return;
+  }
+
+  if(!winnerPicked){
+    winnerPicked=true;
+    document.querySelectorAll(".opt-btn").forEach(other=>{
+      if(other !== btn){
+        other.classList.add("vanish");
+      }
+    });
+    startSoloEffects(btn);
+    document.getElementById("nextBtn").classList.remove("hidden");
+  }
+}
+
+function nextQuestion(){
+  currentIdx++;
+  renderQuestion();
+}
+
+renderQuestion();
+</script>
+</body>
+</html>

@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080b18">
+<title>court for aimeen's sins</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Sans+Devanagari:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#080b18;
+  --surface:rgba(255,255,255,.045);
+  --border:rgba(255,255,255,.14);
+  --ink:#f6ede3;
+  --muted:#c4bfd6;
+  --lav:#cbbaff;
+  --pink:#f3c2d8;
+  --gold:#f6dfa8;
+  --alert:#ff6b8b;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  min-height:100svh;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'Cormorant Garamond','Noto Sans Devanagari',Georgia,serif;
+  overflow-x:hidden;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:84px 20px 56px;
+  position:relative;
+  -webkit-font-smoothing:antialiased;
+}
+.court-bg{
+  position:fixed;
+  inset:0;
+  z-index:-2;
+  pointer-events:none;
+  background:
+    radial-gradient(circle at 50% 12%,rgba(246,223,168,.12),transparent 42%),
+    radial-gradient(circle at 50% 25%,rgba(126,108,214,.22),transparent 55%),
+    linear-gradient(180deg,#11162e 0%,#090d1c 60%,#060812 100%);
+}
+.court-bg::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background-image:
+    linear-gradient(to right,rgba(255,255,255,.04) 1px,transparent 1px),
+    linear-gradient(to bottom,rgba(255,255,255,.03) 1px,transparent 1px);
+  background-size:96px 96px;
+  mask-image:linear-gradient(to bottom,rgba(0,0,0,.65),rgba(0,0,0,.15));
+}
+.court-bench-line{
+  position:fixed;
+  left:0;
+  right:0;
+  bottom:0;
+  height:14vh;
+  z-index:-1;
+  pointer-events:none;
+  border-top:1px solid rgba(246,223,168,.2);
+  background:linear-gradient(to bottom,rgba(246,223,168,.06),rgba(8,11,24,.75));
+}
+.sentence-corner{
+  position:fixed;
+  top:18px;
+  right:18px;
+  z-index:30;
+  border:1px solid rgba(246,223,168,.45);
+  background:rgba(13,17,36,.88);
+  backdrop-filter:blur(8px);
+  border-radius:16px;
+  padding:10px 16px;
+  text-align:right;
+  box-shadow:0 10px 28px rgba(0,0,0,.38);
+}
+.sentence-label{
+  display:block;
+  font-family:'Plus Jakarta Sans',Arial,sans-serif;
+  font-size:10px;
+  letter-spacing:1.8px;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+.sentence-value{
+  font-family:'Plus Jakarta Sans',Arial,sans-serif;
+  font-size:18px;
+  font-weight:500;
+  color:var(--gold);
+  letter-spacing:.6px;
+}
+.top-back{
+  position:fixed;
+  top:22px;
+  left:20px;
+  z-index:30;
+  color:var(--muted);
+  text-decoration:none;
+  font-family:'Plus Jakarta Sans',Arial,sans-serif;
+  font-size:11px;
+  letter-spacing:1.6px;
+  text-transform:uppercase;
+}
+.top-back:hover{color:var(--gold)}
+
+.liar-banner{
+  display:none;
+  position:fixed;
+  top:78px;
+  left:50%;
+  transform:translateX(-50%);
+  z-index:40;
+  background:rgba(255,46,99,.18);
+  border:2px solid var(--alert);
+  color:#ffd6e0;
+  padding:10px 24px;
+  border-radius:999px;
+  font-family:'Plus Jakarta Sans',Arial,sans-serif;
+  font-size:clamp(22px,5vw,38px);
+  font-weight:500;
+  letter-spacing:3px;
+  text-shadow:0 0 22px rgba(255,107,139,.85);
+  box-shadow:0 0 36px rgba(255,46,99,.45);
+  white-space:nowrap;
+}
+.liar-banner.show{
+  display:block;
+  animation:liarShake .36s ease;
+}
+@keyframes liarShake{
+  0%{transform:translateX(-50%) scale(.8) rotate(-3deg)}
+  35%{transform:translateX(-52%) scale(1.08) rotate(3deg)}
+  70%{transform:translateX(-48%) scale(1.02) rotate(-2deg)}
+  100%{transform:translateX(-50%) scale(1) rotate(0)}
+}
+
+.court-card{
+  width:100%;
+  max-width:660px;
+  text-align:center;
+  border:1px solid var(--border);
+  background:linear-gradient(160deg,var(--surface),rgba(200,184,255,.06));
+  border-radius:26px;
+  padding:38px 26px 36px;
+  box-shadow:0 24px 64px rgba(0,0,0,.45);
+}
+.gavel-icon{
+  font-size:34px;
+  line-height:1;
+  margin-bottom:10px;
+}
+.charge-meta{
+  font-family:'Plus Jakarta Sans',Arial,sans-serif;
+  font-size:11px;
+  letter-spacing:2.2px;
+  text-transform:uppercase;
+  color:var(--pink);
+  margin-bottom:10px;
+}
+h1{
+  font-size:clamp(28px,5vw,44px);
+  font-weight:400;
+  margin:0 0 22px;
+  color:var(--gold);
+  line-height:1.15;
+}
+.charge-text{
+  font-size:clamp(22px,3.6vw,30px);
+  line-height:1.4;
+  color:var(--ink);
+  margin:0 0 26px;
+  min-height:76px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  animation:fadeCharge .3s ease;
+}
+@keyframes fadeCharge{
+  from{opacity:0;transform:translateY(6px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.plea-actions{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  align-items:center;
+  gap:12px;
+  min-height:60px;
+}
+.guilty-btn{
+  border:1px solid rgba(246,223,168,.75);
+  background:linear-gradient(135deg,#f6dfa8,#d4b6ff);
+  color:#141126;
+  padding:13px 26px;
+  border-radius:999px;
+  font-family:'Plus Jakarta Sans',Arial,sans-serif;
+  font-size:12px;
+  font-weight:500;
+  letter-spacing:1.6px;
+  text-transform:uppercase;
+  cursor:pointer;
+  box-shadow:0 8px 24px rgba(246,223,168,.24);
+  transition:transform .18s ease,box-shadow .18s ease,filter .18s ease;
+  animation:popPlea .25s ease;
+}
+.guilty-btn:hover{
+  transform:translateY(-2px);
+  filter:brightness(1.05);
+}
+.guilty-btn.glow-mode{
+  box-shadow:0 0 24px rgba(246,223,168,.85),0 0 44px rgba(203,186,255,.55);
+  animation:popPlea .25s ease,guiltyPulse 1.1s ease-in-out infinite alternate;
+}
+@keyframes guiltyPulse{
+  from{transform:scale(1)}
+  to{transform:scale(1.06)}
+}
+@keyframes popPlea{
+  from{opacity:0;transform:scale(.84)}
+  to{opacity:1;transform:scale(1)}
+}
+.object-btn{
+  border:1px solid rgba(243,194,216,.5);
+  background:rgba(255,255,255,.06);
+  color:var(--pink);
+  padding:13px 26px;
+  border-radius:999px;
+  font-family:'Plus Jakarta Sans',Arial,sans-serif;
+  font-size:12px;
+  font-weight:500;
+  letter-spacing:1.6px;
+  text-transform:uppercase;
+  cursor:pointer;
+  transition:transform .18s ease,background .18s ease;
+}
+.object-btn:hover{
+  background:rgba(243,194,216,.16);
+  transform:translateY(-2px);
+}
+.verdict-box{
+  margin-top:8px;
+}
+.verdict-title{
+  font-size:clamp(26px,4.5vw,38px);
+  color:var(--gold);
+  margin:0 0 12px;
+  line-height:1.25;
+}
+.verdict-sub{
+  font-family:'Plus Jakarta Sans',Arial,sans-serif;
+  font-size:14px;
+  color:var(--muted);
+  line-height:1.7;
+  margin:0 0 24px;
+}
+.return-btn{
+  border:1px solid rgba(203,186,255,.65);
+  background:linear-gradient(135deg,#d3c6ff,#b7a4fa);
+  color:#141126;
+  padding:12px 26px;
+  border-radius:999px;
+  font-family:'Plus Jakarta Sans',Arial,sans-serif;
+  font-size:11.5px;
+  font-weight:500;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  text-decoration:none;
+  display:inline-block;
+}
+@media(max-width:560px){
+  .court-card{padding:30px 18px;border-radius:20px}
+  .sentence-corner{top:14px;right:14px;padding:8px 12px}
+  .sentence-value{font-size:15px}
+}
+</style>
+</head>
+<body>
+<div class="court-bg"></div>
+<div class="court-bench-line"></div>
+
+<a class="top-back" href="./index.html">← Main page</a>
+
+<div class="sentence-corner" aria-live="polite">
+  <span class="sentence-label">years to serve</span>
+  <span class="sentence-value" id="yearsCounter">0 years</span>
+</div>
+
+<div class="liar-banner" id="liarBanner">LIARRRR!!!!</div>
+
+<main class="court-card">
+  <div class="gavel-icon">⚖️</div>
+  <div class="charge-meta" id="chargeMeta">Charge 1 / 19</div>
+  <h1>court for aimeen's sins</h1>
+
+  <p class="charge-text" id="chargeText"></p>
+  <div class="plea-actions" id="pleaActions"></div>
+</main>
+
+<script>
+const MIN_YEARS_PER_GUILT = 50;
+const MAX_YEARS_PER_GUILT = 60;
+
+const rawCharges = [
+  { text: "giving one-word replies and acting like nothing happened", undeniable: false },
+  { text: "pretending you aren't smiling when you clearly are", undeniable: false },
+  { text: "making me literally jump on my bed kicking my feet", undeniable: true },
+  { text: "getting distracted mid-sentence by literally anything", undeniable: false },
+  { text: "sleeping way too much like a whole bear in hibernation", undeniable: true },
+  { text: "giving me gussa over the smallest dumbest things", undeniable: true },
+  { text: "having dumbbo moments and blaming it on being sleepy", undeniable: false },
+  { text: "bringing up breakup out of nowhere like a plot twist nobody asked for", undeniable: true },
+  { text: "turning every minor inconvenience into a whole movie scene", undeniable: false },
+  { text: "acting all innocent after starting the whole drama", undeniable: false },
+  { text: "making me actually happy for no reason at all", undeniable: true },
+  { text: "blinking slowly like you forgot what you were even saying", undeniable: false },
+  { text: "being my favorite person even when you drive me crazy", undeniable: true },
+  { text: "making me blush like an idiot out of nowhere", undeniable: true },
+  { text: "being too cute to actually stay mad at for long", undeniable: false },
+  { text: "being the actual reason im a better person than i used to be", undeniable: true },
+  { text: "disappearing right when i wanna talk the most", undeniable: false },
+  { text: "turning a normal day into my whole mood", undeniable: true },
+  { text: "taking over my entire brain rent free 24/7", undeniable: true }
+];
+
+function shuffleCharges(list){
+  const copy = list.slice();
+  for(let i = copy.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function getRandomSentenceYears(){
+  return Math.floor(Math.random() * (MAX_YEARS_PER_GUILT - MIN_YEARS_PER_GUILT + 1)) + MIN_YEARS_PER_GUILT;
+}
+
+const charges = shuffleCharges(rawCharges);
+let chargeIdx = 0;
+let yearsToServe = 0;
+let spawnTimers = [];
+let liarTimer = null;
+
+function clearSpawnTimers(){
+  spawnTimers.forEach(t => clearTimeout(t));
+  spawnTimers = [];
+}
+
+function hideLiarBanner(){
+  clearTimeout(liarTimer);
+  document.getElementById("liarBanner").classList.remove("show");
+}
+
+function addYearsAndAdvance(){
+  clearSpawnTimers();
+  hideLiarBanner();
+  yearsToServe += getRandomSentenceYears();
+  document.getElementById("yearsCounter").textContent = `${yearsToServe} years`;
+  chargeIdx++;
+  renderCharge();
+}
+
+function handleObjectClick(charge){
+  if(!charge.undeniable){
+    clearSpawnTimers();
+    hideLiarBanner();
+    chargeIdx++;
+    renderCharge();
+    return;
+  }
+
+  const liarEl = document.getElementById("liarBanner");
+  liarEl.classList.remove("show");
+  void liarEl.offsetWidth;
+  liarEl.classList.add("show");
+  clearTimeout(liarTimer);
+  liarTimer = setTimeout(() => liarEl.classList.remove("show"), 1800);
+
+  const objBtn = document.getElementById("objectBtn");
+  if(objBtn) objBtn.remove();
+
+  const actionsEl = document.getElementById("pleaActions");
+  const existingGuilty = actionsEl.querySelector(".guilty-btn");
+  if(existingGuilty) existingGuilty.classList.add("glow-mode");
+
+  clearSpawnTimers();
+  const extraCount = 5;
+  for(let i = 1; i <= extraCount; i++){
+    const timer = setTimeout(() => {
+      if(chargeIdx >= charges.length) return;
+      const extraGuilty = document.createElement("button");
+      extraGuilty.type = "button";
+      extraGuilty.className = "guilty-btn glow-mode";
+      extraGuilty.textContent = "guilty";
+      extraGuilty.onclick = addYearsAndAdvance;
+      actionsEl.appendChild(extraGuilty);
+    }, i * 320);
+    spawnTimers.push(timer);
+  }
+}
+
+function renderCharge(){
+  clearSpawnTimers();
+
+  if(chargeIdx >= charges.length){
+    hideLiarBanner();
+    document.getElementById("chargeMeta").textContent = "Trial Adjourned";
+    document.getElementById("chargeText").innerHTML = "";
+    document.getElementById("pleaActions").innerHTML =
+      '<div class="verdict-box">'
+      + `<p class="verdict-title">Final Sentence: ${yearsToServe} years to spend this much time with me hehehehehehe</p>`
+      + '<p class="verdict-sub">now go back to the main page and face your sentence.</p>'
+      + '<a class="return-btn" href="./index.html">Return to main page</a>'
+      + '</div>';
+    return;
+  }
+
+  const current = charges[chargeIdx];
+  document.getElementById("chargeMeta").textContent = `Charge ${chargeIdx + 1} / ${charges.length}`;
+
+  const textEl = document.getElementById("chargeText");
+  textEl.style.animation = "none";
+  void textEl.offsetWidth;
+  textEl.style.animation = "fadeCharge .3s ease";
+  textEl.textContent = current.text;
+
+  const actionsEl = document.getElementById("pleaActions");
+  actionsEl.innerHTML = "";
+
+  const guiltyBtn = document.createElement("button");
+  guiltyBtn.type = "button";
+  guiltyBtn.className = "guilty-btn";
+  guiltyBtn.textContent = "guilty";
+  guiltyBtn.onclick = addYearsAndAdvance;
+
+  const objectBtn = document.createElement("button");
+  objectBtn.type = "button";
+  objectBtn.className = "object-btn";
+  objectBtn.id = "objectBtn";
+  objectBtn.textContent = "object";
+  objectBtn.onclick = () => handleObjectClick(current);
+
+  actionsEl.appendChild(guiltyBtn);
+  actionsEl.appendChild(objectBtn);
+}
+
+renderCharge();
+</script>
+</body>
+</html>

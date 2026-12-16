@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080b18">
+<title>a universe made for aimeen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Sans+Devanagari:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#080b18;
+  --surface:rgba(255,255,255,.045);
+  --border:rgba(255,255,255,.13);
+  --ink:#f6ede3;
+  --muted:#c4bfd6;
+  --lav:#cbbaff;
+  --pink:#f3c2d8;
+  --gold:#f6dfa8;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'Cormorant Garamond','Noto Sans Devanagari',Georgia,serif;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  transition:background .35s ease;
+}
+body.theme-ruined{
+  background:
+    radial-gradient(circle at 50% 35%,rgba(255,0,40,.28),transparent 58%),
+    repeating-linear-gradient(
+      45deg,
+      #1a0006 0px,
+      #1a0006 16px,
+      #2b000b 16px,
+      #2b000b 32px
+    );
+}
+#stars{
+  position:fixed;
+  inset:0;
+  z-index:-2;
+  pointer-events:none;
+  background:
+    radial-gradient(circle at 50% 8%,rgba(126,108,214,.24),transparent 46%),
+    radial-gradient(ellipse at 50% 0%,#1d2142,#0b1022 58%,#070a14 100%);
+  transition:opacity .35s ease;
+}
+body.theme-ruined #stars{
+  opacity:.18;
+}
+.star{
+  position:absolute;
+  border-radius:50%;
+  background:#fff;
+  animation:twinkle var(--d,3.5s) ease-in-out infinite alternate;
+}
+@keyframes twinkle{
+  from{opacity:.2;transform:scale(.75)}
+  to{opacity:.9;transform:scale(1.15)}
+}
+nav{
+  position:fixed;
+  top:0;
+  left:0;
+  right:0;
+  z-index:20;
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:16px;
+  padding:16px 14px;
+  background:linear-gradient(to bottom,rgba(8,11,24,.88),rgba(8,11,24,0));
+  backdrop-filter:blur(8px);
+}
+nav a{
+  color:var(--muted);
+  text-decoration:none;
+  font-family:'Plus Jakarta Sans',Arial,sans-serif;
+  font-size:11px;
+  font-weight:500;
+  letter-spacing:1.8px;
+  text-transform:uppercase;
+  transition:color .2s ease;
+}
+nav a:hover{color:var(--gold)}
+section{
+  padding:92px 22px;
+  max-width:760px;
+  margin:0 auto;
+  position:relative;
+  isolation:isolate;
+}
+section.populated-section{
+  max-width:none;
+  width:100%;
+  overflow:clip;
+}
+section.populated-section > :not(.section-cosmos){
+  position:relative;
+  z-index:2;
+  max-width:760px;
+  margin-left:auto;
+  margin-right:auto;
+}
+.section-cosmos{
+  position:absolute;
+  inset:0;
+  z-index:1;
+  pointer-events:none;
+  overflow:hidden;
+}
+.hero{
+  min-height:100svh;
+  max-width:none;
+  width:100%;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:110px 22px 84px;
+  position:relative;
+  isolation:isolate;
+  overflow:clip;
+}
+.hero > :not(.section-cosmos):not(.cosmic-words):not(.photo-star){
+  position:relative;
+  z-index:2;
+}
+.moon{
+  width:96px;
+  height:96px;
+  border-radius:50%;
+  margin:0 auto 24px;
+  background:radial-gradient(circle at 34% 28%,#fffbe6,#ebd7aa 56%,#9c8ba1 100%);
+  box-shadow:
+    0 0 42px rgba(246,223,168,.38),
+    0 0 95px rgba(182,164,255,.22);
+}
+.eyebrow{
+  font-family:'Plus Jakarta Sans',Arial,sans-serif;
+  font-size:11px;
+  font-weight:500;
+  letter-spacing:3.6px;
+  text-transform:uppercase;
+  color:var(--gold);
+}
+h1{
+  font-size:clamp(42px,8vw,74px);
+  font-weight:400;
+  line-height:1.05;
+  margin:18px 0 14px;
+  letter-spacing:-.01em;
+}
+h1 em{
+  color:var(--lav);
+  font-style:italic;
+  font-weight:400;
+}
+.subtitle{
+  max-width:580px;
+  color:#f2e2ee;
+  font-size:clamp(18px,2.8vw,22px);
+  line-height:1.85;
+  margin:14px auto 32px;
+  white-space:pre-line;
+}
+button,.button{
+  border:1px solid rgba(203,186,255,.65);
+  background:linear-gradient(135deg,#d3c6ff,#b7a4fa);
+  color:#141126;
+  padding:13px 26px;
+  border-radius:999px;
+  font-family:'Plus Jakarta Sans',Arial,sans-serif;
+  font-size:11.5px;
+  font-weight:500;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  cursor:pointer;
+  text-decoration:none;
+  display:inline-block;
+  box-shadow:0 8px 26px rgba(183,164,250,.22);
+  transition:transform .2s ease,box-shadow .2s ease,filter .2s ease;
+}
+button:hover,.button:hover{
+  transform:translateY(-2px);
+  box-shadow:0 12px 32px rgba(183,164,250,.34);
+  filter:brightness(1.04);
+}
+.button-secondary{
+  background:rgba(255,255,255,.06);
+  color:var(--ink);
+  border-color:rgba(203,186,255,.35);
+  box-shadow:none;
+}
+.button-secondary:hover{
+  background:rgba(203,186,255,.16);
+  box-shadow:none;
+}
+.cosmic-words{
+  position:absolute;
+  inset:0;
+  z-index:1;
+  pointer-events:none;
+  overflow:hidden;
+}
+.cosmic-word{
+  position:absolute;
+  color:#eadcff;
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-style:italic;
+  font-size:clamp(13px,1.65vw,16.5px);
+  opacity:.62;
+  text-shadow:0 0 14px rgba(200,184,255,.55);
+  white-space:nowrap;
+  animation:floatWord var(--fd,6s) ease-in-out infinite alternate;
+}
+.photo-star{
+  position:absolute;
+  width:clamp(64px,8.2vw,94px);
+  height:clamp(64px,8.2vw,94px);
+  border-radius:50%;
+  object-fit:cover;
+  object-position:center;
+  border:2px solid #e7d9ff;
+  box-shadow:0 0 16px rgba(200,184,255,.85),0 0 40px rgba(188,170,255,.45);
+  background:radial-gradient(circle at 35% 30%,rgba(220,205,255,.35),rgba(32,28,66,.85));
+  z-index:1;
+  pointer-events:none;
+  animation:floatPhoto var(--pd,5.5s) ease-in-out infinite alternate;
+}
+@keyframes floatWord{
+  from{transform:translateY(0);opacity:.5}
+  to{transform:translateY(-9px);opacity:.86}
+}
+@keyframes floatPhoto{
+  from{transform:translateY(0)}
+  to{transform:translateY(-10px)}
+}
+.section-kicker{
+  color:var(--pink);
+  font-family:'Plus Jakarta Sans',Arial,sans-serif;
+  font-size:10.5px;
+  font-weight:500;
+  letter-spacing:3.2px;
+  text-transform:uppercase;
+  text-align:center;
+}
+h2{
+  text-align:center;
+  font-size:clamp(32px,5.5vw,48px);
+  font-weight:400;
+  margin:12px 0 24px;
+}
+.memory-card,.letter-wrap,.stress-card{
+  text-align:center;
+  border:1px solid var(--border);
+  background:linear-gradient(160deg,rgba(14,18,38,.88),rgba(36,28,66,.72));
+  backdrop-filter:blur(8px);
+  border-radius:24px;
+  padding:40px 28px;
+  max-width:620px;
+  margin:0 auto;
+  box-shadow:0 20px 60px rgba(0,0,0,.45);
+}
+.letter-wrap.ruined-card{
+  border:3px dashed #ff2a4b;
+  border-radius:6px 34px 10px 28px;
+  background:linear-gradient(135deg,rgba(255,0,34,.22),rgba(12,0,4,.92));
+  box-shadow:0 0 45px rgba(255,0,42,.55),inset 0 0 24px rgba(255,0,42,.25);
+  transform:rotate(-1.2deg);
+}
+.do-not-press-btn{
+  border:3px solid #ff99aa;
+  border-radius:4px 26px 8px 22px;
+  background:repeating-linear-gradient(
+    -45deg,
+    #ff002b,
+    #ff002b 10px,
+    #b8001f 10px,
+    #b8001f 20px
+  );
+  color:#ffffff;
+  font-family:'Plus Jakarta Sans',Arial,sans-serif;
+  font-size:14px;
+  font-weight:700;
+  letter-spacing:2.5px;
+  text-transform:uppercase;
+  padding:16px 28px;
+  transform:skewX(-12deg) rotate(2deg);
+  box-shadow:0 0 28px rgba(255,0,43,.75),0 10px 0 #59000f;
+  animation:weirdPulse 1.3s infinite alternate;
+}
+.do-not-press-btn:hover{
+  transform:skewX(10deg) rotate(-3deg) scale(1.06);
+  box-shadow:0 0 42px rgba(255,20,60,.95),0 10px 0 #59000f;
+  filter:contrast(1.2);
+}
+@keyframes weirdPulse{
+  from{box-shadow:0 0 18px rgba(255,0,43,.6),0 10px 0 #59000f}
+  to{box-shadow:0 0 38px rgba(255,80,110,.95),0 10px 0 #59000f}
+}
+.repeat-warning{
+  margin-top:16px;
+  font-family:'Plus Jakarta Sans',Arial,sans-serif;
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:1.6px;
+  text-transform:uppercase;
+  color:#ff6b81;
+  text-shadow:0 0 12px rgba(255,0,43,.8);
+}
+.card-icon,.envelope{
+  font-size:44px;
+  line-height:1;
+  margin-bottom:14px;
+  filter:drop-shadow(0 0 16px rgba(243,194,216,.25));
+}
+.card-note,.letter-note{
+  color:var(--muted);
+  font-family:'Plus Jakarta Sans',Arial,sans-serif;
+  font-size:14px;
+  line-height:1.7;
+  max-width:460px;
+  margin:0 auto 24px;
+}
+#stressArena{
+  display:none;
+  margin-top:26px;
+  padding-top:24px;
+  border-top:1px solid var(--border);
+  animation:fadeIn .4s ease;
+}
+.stress-controls{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-bottom:22px;
+}
+.dummy-stage{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  margin:8px auto 16px;
+  user-select:none;
+}
+.punch-dummy{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  cursor:pointer;
+  transition:transform .12s cubic-bezier(.22,1.4,.36,1);
+  touch-action:manipulation;
+}
+.punch-dummy.hit{
+  transform:scale(.92) rotate(-4deg) translateY(5px);
+}
+.dummy-head{
+  width:136px;
+  height:136px;
+  border-radius:50%;
+  border:3px solid rgba(246,223,168,.85);
+  box-shadow:0 0 32px rgba(203,186,255,.35);
+  overflow:hidden;
+  background:radial-gradient(circle at 35% 30%,#382f68,#151936);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.dummy-head img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:none;
+}
+.dummy-head img.active{
+  display:block;
+}
+.dummy-default-face{
+  font-family:'Plus Jakarta Sans',Arial,sans-serif;
+  font-size:32px;
+  color:var(--gold);
+}
+.dummy-torso{
+  width:152px;
+  height:122px;
+  margin-top:8px;
+  border-radius:46px 46px 26px 26px;
+  border:1px solid rgba(203,186,255,.32);
+  background:linear-gradient(180deg,rgba(203,186,255,.22),rgba(126,108,214,.12));
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-family:'Plus Jakarta Sans',Arial,sans-serif;
+  font-size:11px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+.hit-badge{
+  position:absolute;
+  top:-8px;
+  right:calc(50% - 88px);
+  background:var(--pink);
+  color:#141126;
+  font-family:'Plus Jakarta Sans',Arial,sans-serif;
+  font-size:11px;
+  font-weight:500;
+  padding:4px 9px;
+  border-radius:999px;
+  opacity:0;
+  transform:translateY(6px);
+  transition:opacity .16s ease,transform .16s ease;
+  pointer-events:none;
+}
+.hit-badge.show{
+  opacity:1;
+  transform:translateY(0);
+}
+.stress-stats{
+  font-family:'Plus Jakarta Sans',Arial,sans-serif;
+  font-size:13px;
+  color:var(--gold);
+  letter-spacing:1px;
+  margin-bottom:6px;
+}
+.stress-quip{
+  font-family:'Plus Jakarta Sans',Arial,sans-serif;
+  font-size:13.5px;
+  color:var(--muted);
+  min-height:22px;
+  margin:0;
+}
+#letterQuiz{
+  display:none;
+  text-align:left;
+  margin-top:26px;
+  padding-top:24px;
+  border-top:2px dashed rgba(255,70,100,.55);
+  animation:fadeIn .45s ease;
+}
+.quiz-question{
+  font-size:clamp(22px,3.2vw,28px);
+  font-weight:400;
+  color:var(--ink);
+  margin:0 0 16px;
+  text-align:center;
+}
+.quiz-options{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+}
+.quiz-option{
+  width:100%;
+  text-align:left;
+  padding:13px 16px;
+  border-radius:16px;
+  border:1px solid rgba(203,186,255,.32);
+  background:rgba(255,255,255,.04);
+  color:var(--ink);
+  font-family:'Plus Jakarta Sans',Arial,sans-serif;
+  font-size:12.5px;
+  letter-spacing:.6px;
+  text-transform:none;
+  box-shadow:none;
+}
+.quiz-option:hover{
+  background:rgba(203,186,255,.16);
+  border-color:rgba(203,186,255,.75);
+  filter:none;
+}
+.quiz-option span.opt-num{
+  color:var(--gold);
+  font-weight:500;
+  margin-right:8px;
+}
+#quizFeedback{
+  margin-top:18px;
+  text-align:center;
+  font-family:'Plus Jakarta Sans',Arial,sans-serif;
+  font-size:13.5px;
+  line-height:1.65;
+  min-height:22px;
+}
+.sad-msg{
+  color:var(--pink);
+}
+.unlocked-box{
+  margin-top:14px;
+  padding:18px;
+  border-radius:16px;
+  border:1px solid rgba(246,223,168,.55);
+  background:rgba(255,255,255,.06);
+}
+@keyframes fadeIn{
+  from{opacity:0;transform:translateY(6px)}
+  to{opacity:1;transform:translateY(0)}
+}
+footer{
+  text-align:center;
+  padding:40px 20px 64px;
+  color:#9f9cb5;
+  font-family:'Plus Jakarta Sans',Arial,sans-serif;
+  font-size:11px;
+  letter-spacing:1.6px;
+}
+@media(max-width:720px){
+  .photo-star{width:54px;height:54px;opacity:.88}
+  .cosmic-word{font-size:11px;opacity:.46}
+}
+@media(max-width:560px){
+  nav{gap:11px}
+  nav a{font-size:10px;letter-spacing:1px}
+  section{padding:76px 18px}
+  .memory-card,.letter-wrap,.stress-card{padding:32px 20px;border-radius:20px}
+  .quiz-options{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div id="stars"></div>
+
+<nav>
+  <a href="#beginning">Home</a>
+  <a href="#memories-section">Memories</a>
+  <a href="#quiz-section">Quiz</a>
+  <a href="#escape-room-section">Escape Room</a>
+  <a href="#aimeenos-section">AimeenOS</a>
+  <a href="#court-section">Courtroom</a>
+  <a href="#open-when-section">Open When</a>
+  <a href="#reasons-section">Why I Love You</a>
+  <a href="#unnoticed-section">Unnoticed</a>
+  <a href="#rituals-section">Comfort Rituals</a>
+  <a href="#stress-section">Stress Relief</a>
+  <a href="#letter-section">Danger</a>
+</nav>
+
+<section class="hero" id="beginning">
+  <div class="cosmic-words" id="cosmicWords"></div>
+  <div class="moon"></div>
+  <div class="eyebrow">A universe made for aimuuuu</div>
+  <h1>my little universe<br><em>called aimeen</em></h1>
+  <p class="subtitle">कुछ लोग वक़्त के साथ बस यादों में रह जाते हैं,
+तू वो हिस्सा है ऐमीन, जिसके बिना मेरा आज भी अधूरा है।</p>
+  <a class="button" href="#memories-section">Go to memories ✦</a>
+</section>
+
+<section id="memories-section" class="populated-section">
+  <div class="section-cosmos" data-photo-start="6" data-photo-count="3" data-word-offset="8"></div>
+  <div class="section-kicker">Our chhotu sa space</div>
+  <h2>humare kuch memories</h2>
+  <div class="memory-card">
+    <div class="card-icon">✦</div>
+    <p class="card-note">some of them are gonna give you an ick btw😭😭.</p>
+    <a id="memoriesLink" class="button" href="./memories.html" target="_blank" rel="noopener noreferrer">Go to the memories ↗</a>
+  </div>
+</section>
+
+<section id="quiz-section" class="populated-section">
+  <div class="section-cosmos" data-photo-start="9" data-photo-count="3" data-word-offset="14"></div>
+  <div class="section-kicker">Test time</div>
+  <h2>a quiz for you dumbbo</h2>
+  <div class="memory-card">
+    <div class="card-icon">✦</div>
+    <p class="card-note">Open the quiz in a moti and see if you know every single answer is.</p>
+    <a class="button" href="./quiz.html" target="_blank" rel="noopener noreferrer">Start the quiz ↗</a>
+  </div>
+</section>
+
+<section id="escape-room-section" class="populated-section">
+  <div class="section-cosmos" data-photo-start="12" data-photo-count="3" data-word-offset="20"></div>
+  <div class="section-kicker">Locked in</div>
+  <h2>escape the overthinking room</h2>
+  <div class="memory-card">
+    <div class="card-icon">🔐</div>
+    <p class="card-note">ab mein bhi dekhu kitne smart ho😡.</p>
+    <a class="button" href="./escape-room.html" target="_blank" rel="noopener noreferrer">Enter ↗</a>
+  </div>
+</section>
+
+<section id="aimeenos-section" class="populated-section">
+  <div class="section-cosmos" data-photo-start="15" data-photo-count="3" data-word-offset="26"></div>
+  <div class="section-kicker">System diagnostics</div>
+  <h2>AimeenOS</h2>
+  <div class="memory-card">
+    <div class="card-icon">🧠</div>
+    <p class="card-note">your only two brains cells working in here januuuu.</p>
+    <a class="button" href="./aimeen-os.html" target="_blank" rel="noopener noreferrer">Boot AimeenOS ↗</a>
+  </div>
+</section>
+
+<section id="court-section" class="populated-section">
+  <div class="section-cosmos" data-photo-start="18" data-photo-count="2" data-word-offset="32"></div>
+  <div class="section-kicker">ORDER ORDER ORDER!!!!</div>
+  <h2>court for aimeen's sins</h2>
+  <div class="memory-card">
+    <div class="card-icon">⚖️</div>
+    <p class="card-note">Step into the courtroom jahil aurat and face the charges if you dare.</p>
+    <a class="button" href="./court.html" target="_blank" rel="noopener noreferrer">Enter the courtroom ↗</a>
+  </div>
+</section>
+
+<section id="open-when-section" class="populated-section">
+  <div class="section-cosmos" data-photo-start="2" data-photo-count="3" data-word-offset="5"></div>
+  <div class="section-kicker">Sealed this just for myy aimuu</div>
+  <h2>open when...</h2>
+  <div class="memory-card">
+    <div class="card-icon">💌</div>
+    <p class="card-note">januuu if you feel sad try opening this.</p>
+    <a class="button" href="./open-when.html" target="_blank" rel="noopener noreferrer">Open the envelopes ↗</a>
+  </div>
+</section>
+
+<section id="reasons-section" class="populated-section">
+  <div class="section-cosmos" data-photo-start="5" data-photo-count="3" data-word-offset="11"></div>
+  <div class="section-kicker">wanna make a novel settled for few heheheh i love you WOAH rhyme</div>
+  <h2>things i love about you</h2>
+  <div class="memory-card">
+    <div class="card-icon">✦</div>
+    <p class="card-note">Pull a card whenever you want a reminder of why you mean the whole world to januuuuu.</p>
+    <a class="button" href="./reasons.html" target="_blank" rel="noopener noreferrer">Read why I love you ↗</a>
+  </div>
+</section>
+
+<section id="unnoticed-section" class="populated-section">
+  <div class="section-cosmos" data-photo-start="8" data-photo-count="3" data-word-offset="17"></div>
+  <div class="section-kicker">What I see clearly</div>
+  <h2>things you probably don't notice about yourself</h2>
+  <div class="memory-card">
+    <div class="card-icon">🌙</div>
+    <p class="card-note">Your hard work, your love, your kindness, and every quiet thing you do that never goes unseen by me.</p>
+    <a class="button" href="./unnoticed.html" target="_blank" rel="noopener noreferrer">see ↗</a>
+  </div>
+</section>
+
+<section id="rituals-section" class="populated-section">
+  <div class="section-cosmos" data-photo-start="11" data-photo-count="3" data-word-offset="23"></div>
+  <div class="section-kicker">Gentle resets</div>
+  <h2>tiny rituals YOU HAVE TO FOLLOW😡</h2>
+  <div class="memory-card">
+    <div class="card-icon">🕊️</div>
+    <p class="card-note">YOU DONT HAVE A CHOICE YOU HAVE TO FOLLOW IT.</p>
+    <a class="button" href="./rituals.html" target="_blank" rel="noopener noreferrer">Open↗</a>
+  </div>
+</section>
+
+<section id="stress-section" class="populated-section">
+  <div class="section-cosmos" data-photo-start="1" data-photo-count="3" data-word-offset="38"></div>
+  <div class="section-kicker">Let it out</div>
+  <h2>Stress relief dummy</h2>
+  <div class="stress-card">
+    <div class="card-icon">🥊</div>
+    <p class="card-note">Need to blow off some steam? Open the dummy, pick a face photo if you want, and hit away.</p>
+    <button type="button" id="openStressBtn" onclick="openStressArena(this)">Open stress dummy</button>
+
+    <div id="stressArena">
+      <div class="stress-controls">
+        <label class="button button-secondary" for="dummyFaceInput">Choose face photo</label>
+        <input type="file" id="dummyFaceInput" accept="image/*" style="display:none" onchange="loadDummyFace(event)">
+        <button type="button" class="button-secondary" onclick="resetDummy()">Reset</button>
+      </div>
+
+      <div class="dummy-stage">
+        <div class="hit-badge" id="hitBadge">BONK!</div>
+        <div class="punch-dummy" id="punchDummy" onclick="hitDummy()" role="button" tabindex="0" aria-label="Hit stress relief dummy" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();hitDummy();}">
+          <div class="dummy-head">
+            <img id="dummyFaceImg" alt="Dummy target face">
+            <div class="dummy-default-face" id="dummyDefaultFace">•‿•</div>
+          </div>
+          <div class="dummy-torso">Tap to hit</div>
+        </div>
+      </div>
+
+      <div class="stress-stats">Hits: <span id="hitCount">0</span></div>
+      <p class="stress-quip" id="stressQuip">Take a deep breath and tap away.</p>
+    </div>
+  </div>
+</section>
+
+<section id="letter-section">
+  <div class="section-kicker">umm seriously babuuu leave it its lowk nothing saccchi</div>
+  <h2>Nothing to see here baba chhodo na</h2>
+  <div class="letter-wrap" id="letterTrapCard">
+    <div class="envelope">⛔</div>
+    <p class="letter-note">This button is completely unnecessary and will ruin everything if touched aimuuu PLEASE DONT.</p>
+    <button type="button" class="do-not-press-btn" id="startQuizBtn" onclick="openLetterQuiz(this)">DO NOT PRESS IT</button>
+    <div class="repeat-warning" id="repeatWarning"></div>
+
+    <div id="letterQuiz">
+      <p class="quiz-question">whats smt i love the most</p>
+      <div class="quiz-options">
+        <button type="button" class="quiz-option" onclick="checkAnswer(1)"><span class="opt-num">1.</span>rolando</button>
+        <button type="button" class="quiz-option" onclick="checkAnswer(2)"><span class="opt-num">2.</span>aimeenalam</button>
+        <button type="button" class="quiz-option" onclick="checkAnswer(3)"><span class="opt-num">3.</span>jogendrahijra</button>
+        <button type="button" class="quiz-option" onclick="checkAnswer(4)"><span class="opt-num">4.</span>meraamotu</button>
+      </div>
+      <div id="quizFeedback"></div>
+    </div>
+  </div>
+</section>
+
+<footer>FOR THE NEXT THOUSAND YEARS PEOPLE WILL CALL THE MOST BEAUTIFUL SIGHT THEY HAVE EVER SEEN 'AIMEEN' ✦</footer>
+
+<script>
+const holder=document.getElementById('stars');
+for(let i=0;i<130;i++){
+  const s=document.createElement('i');
+  const size=(1.5+Math.random()*2).toFixed(1);
+  s.className='star';
+  s.style.width=size+'px';
+  s.style.height=size+'px';
+  s.style.left=(Math.random()*100)+'%';
+  s.style.top=(Math.random()*100)+'%';
+  s.style.setProperty('--d',(2.5+Math.random()*4)+'s');
+  s.style.animationDelay=(Math.random()*4)+'s';
+  holder.appendChild(s);
+}
+
+const petNames=[
+  "my love",
+  "my aimuu",
+  "meri raj kumari",
+  "meraa baccha",
+  "meri gudiya",
+  "mera gulab jamun",
+  "mera rasgulla",
+  "meri jaan",
+  "rani sarkar",
+  "rani sahiba",
+  "your majesty",
+  "meri pyari si nanni si raj kumari",
+  "meraa channd",
+  "meri bacchi",
+  "meraa shonaa monaaaa",
+  "my soulmate",
+  "my twin",
+  "my best friend",
+  "my everything",
+  "meri chulbuli",
+  "meri parvati",
+  "meraa suraj",
+  "your highness",
+  "meraa cute babyyyyy",
+  "meri jana",
+  "mera taj mahal",
+  "mera kohinoor",
+  "mera chaand",
+  "meri rasmalai",
+  "mera pyara sa gulab jamun"
+];
+
+const wordLayer=document.getElementById('cosmicWords');
+const heroWordPositions=[
+  [10,15],
+  [64,14],
+  [5,66],
+  [79,68],
+  [16,84],
+  [82,42],
+  [4,42],
+  [58,86],
+  [28,9],
+  [74,84],
+  [4,16],
+  [88,16]
+];
+heroWordPositions.forEach((pos,idx)=>{
+  const word=petNames[idx % petNames.length];
+  const el=document.createElement('span');
+  el.className='cosmic-word';
+  el.textContent=word;
+  el.style.left=pos[0]+'%';
+  el.style.top=pos[1]+'%';
+  el.style.setProperty('--fd',(5.2+(idx%3)*1.1)+'s');
+  el.style.animationDelay=(idx*.45)+'s';
+  wordLayer.appendChild(el);
+});
+
+const photoBases=Array.from({length:20},(_,i)=>"photo"+(i+1));
+const candidateExts=[".jpg",".jpeg",".png",".webp",".jfif",".jpg.jpg"];
+const heroPhotoPositions=[
+  [20,11],
+  [81,25],
+  [8,26],
+  [7,78],
+  [84,78]
+];
+const fallbackSvg="data:image/svg+xml;utf8,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120"><defs><radialGradient id="g" cx="35%" cy="30%"><stop offset="0%" stop-color="#e8dcff"/><stop offset="100%" stop-color="#231f47"/></radialGradient></defs><circle cx="60" cy="60" r="60" fill="url(#g)"/><text x="60" y="67" text-anchor="middle" fill="#fffbe6" font-size="28">✦</text></svg>');
+const hero=document.querySelector('.hero');
+
+function attachPhotoStar(container, photoIndex, leftPct, topPct, animOffset){
+  const base=photoBases[photoIndex];
+  const img=document.createElement('img');
+  img.className='photo-star';
+  img.alt='Aimeen photo star '+(photoIndex+1);
+  let extIndex=0;
+  img.onerror=function(){
+    extIndex++;
+    if(base && extIndex<candidateExts.length){
+      this.src=base+candidateExts[extIndex];
+    }else{
+      this.onerror=null;
+      this.src=fallbackSvg;
+    }
+  };
+  img.src=base ? base+candidateExts[0] : fallbackSvg;
+  img.style.left=leftPct+'%';
+  img.style.top=topPct+'%';
+  img.style.setProperty('--pd',(4.8+(photoIndex%3)*.8)+'s');
+  img.style.animationDelay=(animOffset*.4)+'s';
+  container.appendChild(img);
+}
+
+heroPhotoPositions.forEach((p,i)=>{
+  attachPhotoStar(hero, i, p[0], p[1], i);
+});
+
+const sectionPhotoLayouts=[
+  [[5,16],[89,18],[7,72],[88,74]],
+  [[6,20],[88,16],[5,76],[90,70]],
+  [[4,18],[90,22],[8,74],[87,78]],
+  [[7,15],[88,20],[5,72],[89,76]]
+];
+const sectionWordLayouts=[
+  [[8,44],[80,44],[15,88],[72,88],[12,8],[76,8]],
+  [[6,46],[79,42],[14,88],[74,86],[14,9],[78,9]],
+  [[7,44],[81,46],[16,88],[70,88],[11,8],[77,8]],
+  [[5,45],[80,43],[13,88],[73,87],[15,9],[75,9]]
+];
+
+document.querySelectorAll('.section-cosmos').forEach((cosmos, sIdx)=>{
+  const start=Number(cosmos.dataset.photoStart || 6);
+  const count=Number(cosmos.dataset.photoCount || 3);
+  const wordOffset=Number(cosmos.dataset.wordOffset || 8);
+  const pLayout=sectionPhotoLayouts[sIdx % sectionPhotoLayouts.length];
+  const wLayout=sectionWordLayouts[sIdx % sectionWordLayouts.length];
+
+  for(let k=0;k<count;k++){
+    const photoIdx=(start - 1 + k) % photoBases.length;
+    const coords=pLayout[k % pLayout.length];
+    attachPhotoStar(cosmos, photoIdx, coords[0], coords[1], sIdx + k);
+  }
+
+  wLayout.forEach((coords, wIdx)=>{
+    const word=petNames[(wordOffset + sIdx * 3 + wIdx) % petNames.length];
+    const span=document.createElement('span');
+    span.className='cosmic-word';
+    span.textContent=word;
+    span.style.left=coords[0]+'%';
+    span.style.top=coords[1]+'%';
+    span.style.setProperty('--fd',(5.2+((sIdx+wIdx)%3)*1.1)+'s');
+    span.style.animationDelay=((sIdx+wIdx)*.42)+'s';
+    cosmos.appendChild(span);
+  });
+});
+
+let dummyHits=0;
+let badgeTimer=null;
+let hitAnimTimer=null;
+let audioCtx=null;
+const quips=[
+  "Bonk! Stress fading away.",
+  "Right on target.",
+  "Deep breath in, let the bad mood out.",
+  "That one had extra energy behind it!",
+  "Okay, feeling lighter yet?"
+];
+
+function openStressArena(btn){
+  document.getElementById('stressArena').style.display='block';
+  btn.style.display='none';
+}
+
+function playBonkSound(){
+  try{
+    const Ctx=window.AudioContext||window.webkitAudioContext;
+    if(!Ctx) return;
+    if(!audioCtx) audioCtx=new Ctx();
+    if(audioCtx.state==="suspended") audioCtx.resume();
+    const osc=audioCtx.createOscillator();
+    const gain=audioCtx.createGain();
+    osc.type="triangle";
+    osc.frequency.setValueAtTime(190, audioCtx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(62, audioCtx.currentTime + 0.12);
+    gain.gain.setValueAtTime(0.22, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.13);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + 0.14);
+  }catch(_e){}
+}
+
+function hitDummy(){
+  dummyHits++;
+  document.getElementById('hitCount').textContent=dummyHits;
+  document.getElementById('stressQuip').textContent=quips[(dummyHits-1)%quips.length];
+
+  const dummy=document.getElementById('punchDummy');
+  dummy.classList.remove('hit');
+  void dummy.offsetWidth;
+  dummy.classList.add('hit');
+  clearTimeout(hitAnimTimer);
+  hitAnimTimer=setTimeout(()=>dummy.classList.remove('hit'),130);
+
+  const badge=document.getElementById('hitBadge');
+  badge.classList.add('show');
+  clearTimeout(badgeTimer);
+  badgeTimer=setTimeout(()=>badge.classList.remove('show'),260);
+
+  playBonkSound();
+}
+
+function loadDummyFace(event){
+  const file=event.target.files && event.target.files[0];
+  if(!file) return;
+  const reader=new FileReader();
+  reader.onload=function(e){
+    const img=document.getElementById('dummyFaceImg');
+    img.src=e.target.result;
+    img.classList.add('active');
+    document.getElementById('dummyDefaultFace').style.display='none';
+  };
+  reader.readAsDataURL(file);
+}
+
+function resetDummy(){
+  dummyHits=0;
+  document.getElementById('hitCount').textContent='0';
+  document.getElementById('stressQuip').textContent='Take a deep breath and tap away.';
+  const img=document.getElementById('dummyFaceImg');
+  img.src='';
+  img.classList.remove('active');
+  document.getElementById('dummyDefaultFace').style.display='block';
+  document.getElementById('dummyFaceInput').value='';
+}
+
+const letterUrl="https://www.shareloveletters.com/letter/jvOgsNgxmg?utm_source=letter&utm_medium=share";
+const audioCandidates=["goodgirl.mp3","goodgirl.mpeg","goodgirl.mpg","goodgirl.m4a"];
+
+function openLetterQuiz(btn){
+  document.body.classList.add('theme-ruined');
+  document.getElementById('letterTrapCard').classList.add('ruined-card');
+  document.getElementById('repeatWarning').textContent="I REPEAT DO NOT PRESS IT — TOO LATE, YOU RUINED IT. ENTER THE PASSWORD TO SEE WHAT'S BEHIND:";
+  document.getElementById('letterQuiz').style.display='block';
+  btn.style.display='none';
+}
+
+function tryPlayAudioList(index, onSuccess, onFail){
+  if(index>=audioCandidates.length){
+    onFail();
+    return;
+  }
+  const aud=new Audio(audioCandidates[index]);
+  aud.preload="auto";
+  aud.currentTime=0;
+  const p=aud.play();
+  if(p && typeof p.then==="function"){
+    p.then(()=>{
+      onSuccess(aud);
+    }).catch(()=>{
+      tryPlayAudioList(index+1, onSuccess, onFail);
+    });
+  }else{
+    onSuccess(aud);
+  }
+}
+
+function playGoodGirlThenOpen(e){
+  if(e) e.preventDefault();
+  let opened=false;
+  const goToLetter=()=>{
+    if(opened) return;
+    opened=true;
+    const win=window.open(letterUrl,"_blank","noopener,noreferrer");
+    if(!win){
+      window.location.href=letterUrl;
+    }
+  };
+
+  tryPlayAudioList(
+    0,
+    (aud)=>{
+      aud.addEventListener("ended", goToLetter, {once:true});
+      setTimeout(goToLetter, 2500);
+    },
+    ()=>{
+      if("speechSynthesis" in window){
+        const utter=new SpeechSynthesisUtterance("good girl");
+        utter.onend=goToLetter;
+        window.speechSynthesis.cancel();
+        window.speechSynthesis.speak(utter);
+        setTimeout(goToLetter, 1400);
+      }else{
+        goToLetter();
+      }
+    }
+  );
+}
+
+function checkAnswer(choice){
+  const feedback=document.getElementById('quizFeedback');
+  if(choice===2){
+    feedback.innerHTML=
+      '<div class="unlocked-box">'
+      +'<p style="margin:0 0 14px;color:var(--gold);">"aimeenalam" is the password! Redirecting you now...</p>'
+      +'<a class="button" href="'+letterUrl+'" target="_blank" rel="noopener noreferrer" onclick="playGoodGirlThenOpen(event)">Open what\'s behind ↗</a>'
+      +'</div>';
+    setTimeout(()=>playGoodGirlThenOpen(), 700);
+  }else{
+    feedback.innerHTML='<p class="sad-msg" style="margin:0;">aimuu you dont even know what i love😕😕😕😕</p>';
+  }
+}
+</script>
+</body>
+</html>

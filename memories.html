@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080b18">
+<title>our memories — aimeen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Plus+Jakarta+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#080b18;
+  --surface:rgba(255,255,255,.045);
+  --surface-hover:rgba(200,184,255,.08);
+  --border:rgba(255,255,255,.13);
+  --ink:#f6ede3;
+  --muted:#c4bfd6;
+  --lav:#cbbaff;
+  --pink:#f3c2d8;
+  --gold:#f6dfa8;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'Cormorant Garamond',Georgia,serif;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+#stars{
+  position:fixed;
+  inset:0;
+  z-index:-2;
+  pointer-events:none;
+  background:
+    radial-gradient(circle at 50% 8%,rgba(126,108,214,.22),transparent 46%),
+    radial-gradient(ellipse at 50% 0%,#1d2142,#0b1022 58%,#070a14 100%);
+}
+.star{
+  position:absolute;
+  border-radius:50%;
+  background:#fff;
+  animation:twinkle var(--d,3.5s) ease-in-out infinite alternate;
+}
+@keyframes twinkle{
+  from{opacity:.2;transform:scale(.75)}
+  to{opacity:.9;transform:scale(1.15)}
+}
+.wrap{
+  max-width:960px;
+  margin:0 auto;
+  padding:72px 22px 92px;
+}
+.top-bar{
+  display:flex;
+  justify-content:center;
+  margin-bottom:28px;
+}
+.kicker{
+  color:var(--pink);
+  font-family:'Plus Jakarta Sans',Arial,sans-serif;
+  font-size:10.5px;
+  font-weight:500;
+  letter-spacing:3.2px;
+  text-transform:uppercase;
+  text-align:center;
+}
+h1{
+  text-align:center;
+  font-size:clamp(36px,7vw,60px);
+  font-weight:400;
+  margin:12px 0 14px;
+}
+h1 em{
+  color:var(--lav);
+  font-style:italic;
+  font-weight:400;
+}
+.intro{
+  text-align:center;
+  color:var(--muted);
+  font-family:'Plus Jakarta Sans',Arial,sans-serif;
+  font-size:14.5px;
+  line-height:1.7;
+  max-width:540px;
+  margin:0 auto 44px;
+}
+.memories-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:18px;
+}
+.memory-card{
+  border:1px solid var(--border);
+  background:linear-gradient(160deg,var(--surface),rgba(200,184,255,.04));
+  border-radius:20px;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  transition:transform .22s ease,background .22s ease,border-color .22s ease;
+}
+.memory-card:hover{
+  transform:translateY(-3px);
+  background:var(--surface-hover);
+  border-color:rgba(203,186,255,.32);
+}
+.memory-photo-wrap{
+  aspect-ratio:4/3;
+  width:100%;
+  background:radial-gradient(circle at 50% 35%,rgba(200,184,255,.16),rgba(13,17,38,.9));
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.memory-photo{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+.video-tile{
+  width:100%;
+  height:100%;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding:16px;
+  text-align:center;
+  background:radial-gradient(circle at 50% 35%,rgba(243,194,216,.14),rgba(16,20,44,.95));
+}
+.video-icon{
+  font-size:28px;
+  color:var(--gold);
+}
+.video-label{
+  font-family:'Plus Jakarta Sans',Arial,sans-serif;
+  font-size:11px;
+  letter-spacing:1.6px;
+  text-transform:uppercase;
+  color:var(--lav);
+}
+.video-open{
+  margin-top:4px;
+  border:1px solid rgba(203,186,255,.55);
+  background:rgba(211,198,255,.14);
+  color:var(--ink);
+  padding:7px 14px;
+  border-radius:999px;
+  font-family:'Plus Jakarta Sans',Arial,sans-serif;
+  font-size:10.5px;
+  letter-spacing:1.2px;
+  text-transform:uppercase;
+  text-decoration:none;
+}
+.video-open:hover{
+  background:rgba(211,198,255,.26);
+}
+.memory-body{
+  padding:18px 18px 20px;
+}
+.memory-tag{
+  color:var(--gold);
+  font-family:'Plus Jakarta Sans',Arial,sans-serif;
+  font-size:10px;
+  font-weight:500;
+  letter-spacing:2.2px;
+  text-transform:uppercase;
+}
+.memory-title{
+  font-size:22px;
+  font-weight:400;
+  margin:8px 0 6px;
+}
+.memory-note{
+  color:var(--muted);
+  font-family:'Plus Jakarta Sans',Arial,sans-serif;
+  font-size:13px;
+  line-height:1.6;
+  margin:0;
+}
+.back-link{
+  border:1px solid rgba(203,186,255,.65);
+  background:linear-gradient(135deg,#d3c6ff,#b7a4fa);
+  color:#141126;
+  padding:11px 22px;
+  border-radius:999px;
+  font-family:'Plus Jakarta Sans',Arial,sans-serif;
+  font-size:11px;
+  font-weight:500;
+  letter-spacing:1.4px;
+  text-transform:uppercase;
+  text-decoration:none;
+  display:inline-block;
+}
+@media(max-width:820px){
+  .memories-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:560px){
+  .memories-grid{grid-template-columns:1fr}
+  .wrap{padding:56px 18px 72px}
+}
+</style>
+</head>
+<body>
+<div id="stars"></div>
+<div class="wrap">
+  <div class="top-bar">
+    <a class="back-link" href="index.html">← Back to main page</a>
+  </div>
+  <div class="kicker">a seperate room for myy aimuu so her herself</div>
+  <h1>your <em>memories</em></h1>
+  <p class="intro">born too late for dinosaurs, born just in time for AIMEEN</p>
+
+  <div class="memories-grid" id="memoriesGrid"></div>
+</div>
+
+<script>
+const holder=document.getElementById('stars');
+for(let i=0;i<110;i++){
+  const s=document.createElement('i');
+  const size=(1.5+Math.random()*2).toFixed(1);
+  s.className='star';
+  s.style.width=size+'px';
+  s.style.height=size+'px';
+  s.style.left=(Math.random()*100)+'%';
+  s.style.top=(Math.random()*100)+'%';
+  s.style.setProperty('--d',(2.5+Math.random()*4)+'s');
+  s.style.animationDelay=(Math.random()*4)+'s';
+  holder.appendChild(s);
+}
+
+const totalMemories=28;
+const videoIndices=new Set([2,25,27,28]);
+const candidateExts=[".jpg",".jpeg",".png",".webp",".jfif",".jpg.jpg"];
+const fallbackSvg="data:image/svg+xml;utf8,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300"><defs><radialGradient id="g" cx="50%" cy="40%"><stop offset="0%" stop-color="#3a316b"/><stop offset="100%" stop-color="#0d1126"/></radialGradient></defs><rect width="400" height="300" fill="url(#g)"/><text x="200" y="158" text-anchor="middle" fill="#f6dfa8" font-size="34">✦</text></svg>');
+
+// Edit any title or note right here in VS Code
+const customNotes={
+  1: { title: "saving what you like is my hobby", note: "meri lash bhi na bhule yeh" },
+  2: { title: "nahi nahi nahi nahi nahiiiiiiiiii", note: "myy aimuu so q" },
+  3: { title: "i love what you love", note: "naam bhulu yeh nhi" },
+  4: { title: "my aimuuu loves it so i love it", note: "as you command, your majesty." },
+  5: { title: "gng this is was BURA TIME ", note: "yaad karke fat jati" },
+  6: { title: "u da reak belgian chocolate", note: "ahem ahem👀" },
+  7: { title: "ho gaya chalu lecture", note: "bas kar meri maa apka hi sununga" },
+  8: { title: "duality", note: "and we are twins btw" },
+  9: { title: "even he knows", note: "who doesnt want to" },
+  10: { title: "way too happy", note: "add your note here" },
+  11: { title: "umm nvm", note: "umm umm ummmm" },
+  12: { title: "gng look at us ", note: "made for eachother btw" },
+  13: { title: "bro so creative", note: "cant match your brains aimuu" },
+  14: { title: "meri kya aukat januu", note: "apka hukum sar ankho pr" },
+  15: { title: "No Breakup Promises we never follow", note: "youu see this?" },
+  16: { title: "AAAAAAAAAAA", note: "soti reh moti" },
+  17: { title: "soulmates for a reason btw", note: "HOWW BROOO" },
+  18: { title: "anything for the muslim huzz", note: "i miss my acc WELL I MADE A BETTER ONE " },
+  19: { title: "i dont like this", note: "i am YOUR ONLY FAN" },
+  20: { title: "meri kya aukat rani sarkar", note: "jaisa aap kaho" },
+  21: { title: "still cant get over this", note: "i love you moree😭😭" },
+  22: { title: "what have i dont to deserve", note: "photo kheecte hi pohuch di btw" },
+  23: { title: "same time btww🥰🥰", note: "HOWW BROO(season 2)" },
+  24: { title: "meraa chand", note: "dabbe chand pe hote aimeen pe nhi" },
+  25: { title: "guess what i found", note: "no way vro fym bbg💔" },
+  26: { title: "wthh😭😭", note: "whatever she likes" },
+  27: { title: "stop it aamra😡😡", note: "broooo aaamra😡" },
+  28: { title: "aimeen is NOT GONNA LIKE THIS", note: "BUT IDC CAUSE I FREAKING LOVE IT" }
+};
+
+const grid=document.getElementById('memoriesGrid');
+for(let i=1;i<=totalMemories;i++){
+  const num=String(i).padStart(2,'0');
+  const isVideo=videoIndices.has(i);
+  const bases=["mem ("+i+")","mem"+i];
+  const candidates=[];
+  bases.forEach(b=>candidateExts.forEach(ext=>candidates.push(b+ext)));
+
+  const info=customNotes[i]||{
+    title:"Aimuu Moment "+num,
+    note:"add your note here"
+  };
+
+  const card=document.createElement('article');
+  card.className='memory-card';
+
+  const wrap=document.createElement('div');
+  wrap.className='memory-photo-wrap';
+
+  if(isVideo){
+    const tile=document.createElement('div');
+    tile.className='video-tile';
+
+    const icon=document.createElement('div');
+    icon.className='video-icon';
+    icon.textContent='▶';
+
+    const label=document.createElement('div');
+    label.className='video-label';
+    label.textContent='Video clip · mem ('+i+')';
+
+    const link=document.createElement('a');
+    link.className='video-open';
+    link.href='mem ('+i+').mp4';
+    link.target='_blank';
+    link.rel='noopener noreferrer';
+    link.textContent='Open video file ↗';
+
+    tile.appendChild(icon);
+    tile.appendChild(label);
+    tile.appendChild(link);
+    wrap.appendChild(tile);
+  }else{
+    const img=document.createElement('img');
+    img.className='memory-photo';
+    img.alt=info.title;
+    let cIdx=0;
+    img.onerror=function(){
+      cIdx++;
+      if(cIdx<candidates.length){
+        this.src=candidates[cIdx];
+      }else{
+        this.onerror=null;
+        this.src=fallbackSvg;
+      }
+    };
+    img.src=candidates[0];
+    wrap.appendChild(img);
+  }
+
+  const body=document.createElement('div');
+  body.className='memory-body';
+
+  const tag=document.createElement('div');
+  tag.className='memory-tag';
+  tag.textContent=(isVideo ? "CLIP " : "STAR ")+num;
+
+  const h2=document.createElement('h2');
+  h2.className='memory-title';
+  h2.textContent=info.title;
+
+  const p=document.createElement('p');
+  p.className='memory-note';
+  p.textContent=info.note;
+
+  body.appendChild(tag);
+  body.appendChild(h2);
+  body.appendChild(p);
+  card.appendChild(wrap);
+  card.appendChild(body);
+  grid.appendChild(card);
+}
+</script>
+</body>
+</html>
+```[cite: 9]
